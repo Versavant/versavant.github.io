@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>一笔了然 (ChanStroke) · 隐私政策 / Privacy Policy</title>
+  <style>
+    :root { --bg: #F6F5F3; --card: #FFFFFF; --ink: #171719; --muted: #67686E; --divider: #E6E4DF; --accent: #E66238; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111112; --card: #1A1A1D; --ink: #F2F2F3; --muted: #9D9EA5; --divider: #2A2A2F; --accent: #EE7149; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+    .card { background: var(--card); border: 1px solid var(--divider); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    h1 { font-size: 24px; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    p, li { font-size: 14.5px; margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 0; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--divider); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>隐私政策与数据说明 / Privacy Policy</h1>
+    <p class="meta">生效日期 Effective Date: 2026-12-15 · 版本 Version 1.0 · 运营者 Operator: Edwin Young</p>
+
+    <section class="card">
+      <h2>1. 本地优先与不收集个人数据 / Local-First &amp; Zero Personal Data Collection</h2>
+      <p>一笔了然（ChanStroke）坚持本地优先架构：无需注册或登录账号，开发者不运营任何收集用户数据的后台数据库，不收集个人身份信息，不集成任何第三方广告或跨应用追踪 SDK（不请求 IDFA），亦不会出售任何用户数据。</p>
+      <p>ChanStroke is built local-first. No account registration is required, the developer does not collect personally identifiable information, runs zero ad or cross-app tracking SDKs (never requests IDFA), and never sells user data.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 设备本地存储 / On-Device Storage</h2>
+      <ul>
+        <li>自选标的列表、收藏置顶分组排序与显示偏好仅保存在您的设备本地（SwiftData / UserDefaults）。</li>
+        <li>本地 K 线、资金流与结构计算缓存仅用于提升离线与冷启动浏览速度，您可随时在「设置 → 清除本地行情缓存」中一键清理，或通过卸载应用彻底移除全部本地数据。</li>
+        <li>Your watchlist, preferences, and chart caches stay exclusively on your device and can be cleared anytime in Settings → Clear Local Cache or by uninstalling the app.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. 公开市场行情请求与订阅结算 / Public Market Requests &amp; StoreKit Billing</h2>
+      <ul>
+        <li>为展示行情、分时、K 线与搜索结果，您的设备会直接向公开市场行情服务与静态配置站点发起 HTTPS 请求（仅传输所查证券代码、周期或搜索词及标准网络层 IP/时间戳，绝不上传完整自选列表或个人身份字段）。</li>
+        <li>专业版订阅的试用、扣款、续费与取消均由 Apple 通过 App Store 独家处理（StoreKit 2 本地校验权益），开发者不接触任何支付卡信息。</li>
+        <li>Direct HTTPS requests transmit only ticker symbols/timeframes and standard network metadata (IP address &amp; timestamp). Subscriptions are processed exclusively by Apple via StoreKit.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. 联系方式 / Contact</h2>
+      <p>如有任何隐私或数据处理相关咨询，请联系：<a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a></p>
+    </section>
+
+    <nav class="nav-links">
+      <a href="../support/">帮助与技术支持 / Support</a>
+      <a href="../terms/">使用条款 / Terms of Use (EULA)</a>
+    </nav>
+  </main>
+</body>
+</html>

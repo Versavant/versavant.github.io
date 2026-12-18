@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>一笔了然 (ChanStroke) · 帮助与技术支持 / Help &amp; Support</title>
+  <style>
+    :root {
+      --bg: #F6F5F3;
+      --card: #FFFFFF;
+      --ink: #171719;
+      --muted: #67686E;
+      --divider: #E6E4DF;
+      --accent: #E66238;
+      --accent-soft: rgba(230, 98, 56, 0.11);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111112;
+        --card: #1A1A1D;
+        --ink: #F2F2F3;
+        --muted: #9D9EA5;
+        --divider: #2A2A2F;
+        --accent: #EE7149;
+        --accent-soft: rgba(238, 113, 73, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+    header { margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    p, li { font-size: 14.5px; margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 0; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .email-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--divider);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+    }
+    .notice {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">ChanStroke Support · 官方技术支持</span>
+      <h1>一笔了然 (ChanStroke) 帮助与技术支持</h1>
+      <p class="sub">纯本地 K 线几何形态与缠论结构画线研究工具 · On-Device Candlestick Geometry &amp; Chanlun Charting Tool</p>
+    </header>
+
+    <section class="card">
+      <h2>联系技术支持 / Contact Support</h2>
+      <p>如在使用过程中遇到图表疑问、行情缓存问题或 App Store 订阅咨询，请发送邮件至以下支持邮箱（建议附上应用版本号与设备型号，我们通常在 1–2 个工作日内回复）：</p>
+      <p>For technical assistance, feedback, or App Store subscription inquiries, email us directly:</p>
+      <div class="email-box">
+        <span id="support-email">blurryssky@icloud.com</span>
+        <a href="mailto:blurryssky@icloud.com?subject=ChanStroke%20Support">发送邮件 / Email Us →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>产品定位与重要声明 / Product Scope &amp; Disclaimer</h2>
+      <ul>
+        <li><strong>纯本地几何画线工具（Non-Brokerage Charting Utility）：</strong>本应用仅在设备本地对公开历史与盘中 K 线进行确定性几何形态计算（分型、笔、线段、中枢、背驰及斐波那契谐波比例），<strong>不设账号体系，不支持任何证券开户、交易下单、指令路由或资金托管，亦不构成任何投资建议或买卖推荐。</strong></li>
+        <li><strong>No Trading Execution or Financial Advice:</strong> ChanStroke is a local technical charting utility. All structural labels (including academic Chanlun fractal/pivot classifications and Fibonacci retracements) are rule-based geometric annotations for personal chart study only and never constitute investment advice or brokerage services.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>常见问题 / Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>如何管理或取消专业版订阅？ / How do I manage or cancel my Pro subscription?</strong><br />
+          所有订阅与免费试用均由 Apple App Store 统一结算与管理。您可随时在 iPhone「设置 → Apple 账户 → 订阅」或应用内「设置 → 专业版订阅 → 管理 Apple 订阅」中取消自动续费（在试用期或当前计费周期结束前至少 24 小时取消即可）。<br />
+          <a href="https://apps.apple.com/account/subscriptions">打开 Apple 订阅管理 / Manage Apple ID Subscriptions →</a>
+        </li>
+        <li><strong>更换设备后如何恢复专业版？ / How do I restore purchases on a new iPhone?</strong><br />
+          使用同一 Apple ID 登录 App Store 后，进入应用内「设置 → 专业版订阅」点击底部「恢复购买（Restore Purchases）」即可同步权益。
+        </li>
+        <li><strong>如何清理本地缓存数据？ / How do I clear cached market data?</strong><br />
+          打开应用「设置 → 清除本地行情缓存（Clear Local Cache）」，即可一键清空本地 K 线缓存且不会影响您的自选列表与订阅状态。
+        </li>
+      </ul>
+    </section>
+
+    <nav class="nav-links">
+      <a href="../privacy/">隐私政策 / Privacy Policy</a>
+      <a href="../terms/">使用条款 / Terms of Use (EULA)</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+    </nav>
+    <p class="notice">© 2026 Edwin Young. All rights reserved.</p>
+  </main>
+</body>
+</html>
