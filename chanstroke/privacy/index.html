@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>一笔了然 (ChanStroke) · 隐私政策 / Privacy Policy</title>
+  <title>ChanStroke · 一笔了然 / 一筆了然 — Privacy Policy</title>
   <style>
     :root { --bg: #F6F5F3; --card: #FFFFFF; --ink: #171719; --muted: #67686E; --divider: #E6E4DF; --accent: #E66238; }
     @media (prefers-color-scheme: dark) {
       :root { --bg: #111112; --card: #1A1A1D; --ink: #F2F2F3; --muted: #9D9EA5; --divider: #2A2A2F; --accent: #EE7149; }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .lang-switch { display: inline-flex; gap: 6px; background: var(--card); border: 1px solid var(--divider); padding: 3px; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
     .card { background: var(--card); border: 1px solid var(--divider); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
     h1 { font-size: 24px; margin: 0 0 6px; }
     h2 { font-size: 17px; margin: 0 0 10px; }
@@ -20,46 +24,138 @@
     .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     a { color: var(--accent); text-decoration: none; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--divider); }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"],
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>隐私政策与数据说明 / Privacy Policy</h1>
-    <p class="meta">生效日期 Effective Date: 2026-12-15 · 版本 Version 1.0 · 运营者 Operator: Edwin Young</p>
+    <div class="topbar">
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button type="button" data-set-lang="zh-Hant">繁體中文</button>
+      </div>
+    </div>
 
-    <section class="card">
-      <h2>1. 本地优先与不收集个人数据 / Local-First &amp; Zero Personal Data Collection</h2>
-      <p>一笔了然（ChanStroke）坚持本地优先架构：无需注册或登录账号，开发者不运营任何收集用户数据的后台数据库，不收集个人身份信息，不集成任何第三方广告或跨应用追踪 SDK（不请求 IDFA），亦不会出售任何用户数据。</p>
-      <p>ChanStroke is built local-first. No account registration is required, the developer does not collect personally identifiable information, runs zero ad or cross-app tracking SDKs (never requests IDFA), and never sells user data.</p>
-    </section>
+    <div data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: 2026-12-18 · Version 1.0 · Operator: Edwin Young</p>
+      <section class="card">
+        <h2>1. Local-First &amp; Zero Personal Data Collection</h2>
+        <p>ChanStroke is built local-first. No account registration is required, the developer does not collect personally identifiable information, runs zero ad or cross-app tracking SDKs (never requests IDFA), and never sells user data.</p>
+      </section>
+      <section class="card">
+        <h2>2. On-Device Storage</h2>
+        <ul>
+          <li>Your watchlist, two-tier favorites order, appearance, language, and polarity preferences stay exclusively on your device (SwiftData / UserDefaults).</li>
+          <li>Local K-line, capital flow, and structural caches can be cleared anytime in Settings → Clear Local Cache, or completely removed by uninstalling the app.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. Public Market Requests &amp; StoreKit Billing</h2>
+        <ul>
+          <li>Direct HTTPS requests to public market endpoints transmit only requested ticker symbols/timeframes and standard network metadata (IP address and timestamp). Your watchlist is never uploaded to developer servers.</li>
+          <li>Pro subscriptions are processed exclusively by Apple via App Store StoreKit 2; we never access or store payment details.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>4. Contact</h2>
+        <p>Questions about privacy? Email <a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a>.</p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">Help &amp; Support</a>
+        <a href="../terms/">Terms of Use (EULA)</a>
+      </nav>
+    </div>
 
-    <section class="card">
-      <h2>2. 设备本地存储 / On-Device Storage</h2>
-      <ul>
-        <li>自选标的列表、收藏置顶分组排序与显示偏好仅保存在您的设备本地（SwiftData / UserDefaults）。</li>
-        <li>本地 K 线、资金流与结构计算缓存仅用于提升离线与冷启动浏览速度，您可随时在「设置 → 清除本地行情缓存」中一键清理，或通过卸载应用彻底移除全部本地数据。</li>
-        <li>Your watchlist, preferences, and chart caches stay exclusively on your device and can be cleared anytime in Settings → Clear Local Cache or by uninstalling the app.</li>
-      </ul>
-    </section>
+    <div data-lang="zh-Hans">
+      <h1>隐私政策与数据说明</h1>
+      <p class="meta">生效日期：2026-12-18 · 版本 1.0 · 运营者：Edwin Young</p>
+      <section class="card">
+        <h2>1. 本地优先与不收集个人数据</h2>
+        <p>一笔了然（ChanStroke）坚持本地优先架构：无需注册或登录账号，开发者不运营任何收集用户数据的后台数据库，不收集个人身份信息，不集成任何第三方广告或跨应用追踪 SDK（不请求 IDFA），亦不会出售任何用户数据。</p>
+      </section>
+      <section class="card">
+        <h2>2. 设备本地存储</h2>
+        <ul>
+          <li>自选标的列表、收藏置顶分组排序、语言与涨跌配色等偏好仅保存在您的设备本地（SwiftData / UserDefaults）。</li>
+          <li>本地 K 线、资金流与结构计算缓存仅用于提升离线与冷启动浏览速度，您可随时在「设置 → 清除本地行情缓存」中一键清理，或通过卸载应用彻底移除全部本地数据。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. 公开市场行情请求与订阅结算</h2>
+        <ul>
+          <li>为展示行情、分时、K 线与搜索结果，您的设备会直接向公开市场行情服务与静态配置站点发起 HTTPS 请求（仅传输所查证券代码、周期或搜索词及标准网络层 IP/时间戳，绝不上传完整自选列表或个人身份字段）。</li>
+          <li>专业版订阅的试用、扣款、续费与取消均由 Apple 通过 App Store 独家处理（StoreKit 2 本地校验权益），开发者不接触任何支付卡信息。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>4. 联系方式</h2>
+        <p>如有任何隐私或数据处理相关咨询，请联系：<a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a></p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">帮助与技术支持</a>
+        <a href="../terms/">使用条款 (EULA)</a>
+      </nav>
+    </div>
 
-    <section class="card">
-      <h2>3. 公开市场行情请求与订阅结算 / Public Market Requests &amp; StoreKit Billing</h2>
-      <ul>
-        <li>为展示行情、分时、K 线与搜索结果，您的设备会直接向公开市场行情服务与静态配置站点发起 HTTPS 请求（仅传输所查证券代码、周期或搜索词及标准网络层 IP/时间戳，绝不上传完整自选列表或个人身份字段）。</li>
-        <li>专业版订阅的试用、扣款、续费与取消均由 Apple 通过 App Store 独家处理（StoreKit 2 本地校验权益），开发者不接触任何支付卡信息。</li>
-        <li>Direct HTTPS requests transmit only ticker symbols/timeframes and standard network metadata (IP address &amp; timestamp). Subscriptions are processed exclusively by Apple via StoreKit.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>4. 联系方式 / Contact</h2>
-      <p>如有任何隐私或数据处理相关咨询，请联系：<a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a></p>
-    </section>
-
-    <nav class="nav-links">
-      <a href="../support/">帮助与技术支持 / Support</a>
-      <a href="../terms/">使用条款 / Terms of Use (EULA)</a>
-    </nav>
+    <div data-lang="zh-Hant">
+      <h1>隱私權政策與資料說明</h1>
+      <p class="meta">生效日期：2026-12-18 · 版本 1.0 · 營運者：Edwin Young</p>
+      <section class="card">
+        <h2>1. 本機優先與不蒐集個人資料</h2>
+        <p>一筆了然（ChanStroke）堅持本機優先架構：無需註冊或登入帳號，開發者不營運任何蒐集使用者資料的後端資料庫，不蒐集個人身分資訊，不整合任何第三方廣告或跨 App 追蹤 SDK（不請求 IDFA），亦不會出售任何使用者資料。</p>
+      </section>
+      <section class="card">
+        <h2>2. 裝置本機儲存</h2>
+        <ul>
+          <li>自選標的清單、收藏置頂分組排序、顯示語言與漲跌配色等偏好僅儲存於您的裝置本機（SwiftData / UserDefaults）。</li>
+          <li>本機 K 線、資金流與結構運算快取僅用於提升離線與冷啟動瀏覽速度，您可隨時於「設定 → 清除本機行情快取」中一鍵清理，或透過解除安裝應用程式徹底移除全部本機資料。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. 公開市場行情請求與訂閱結帳</h2>
+        <ul>
+          <li>為顯示行情、分時、K 線與搜尋結果，您的裝置會直接向公開市場行情服務與靜態設定站台發起 HTTPS 請求（僅傳輸所查證券代碼、週期或搜尋詞及標準網路層 IP 與時間戳，絕不上傳完整自選清單或個人身分欄位）。</li>
+          <li>專業版訂閱的試用、扣款、續訂與取消均由 Apple 透過 App Store 獨家處理（StoreKit 2 本機驗證權益），開發者不接觸任何付款卡資訊。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>4. 聯繫方式</h2>
+        <p>若有任何隱私或資料處理相關諮詢，請聯繫：<a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a></p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">說明與技術支援</a>
+        <a href="../terms/">使用條款 (EULA)</a>
+      </nav>
+    </div>
   </main>
+  <script>
+    (function () {
+      function detectLang() {
+        var qs = new URLSearchParams(location.search).get("lang");
+        if (qs === "en" || qs === "zh-Hans" || qs === "zh-Hant") return qs;
+        var nav = (navigator.language || "en").toLowerCase();
+        if (nav.indexOf("zh") === 0) {
+          return (nav.indexOf("hant") !== -1 || nav.indexOf("-tw") !== -1 || nav.indexOf("-hk") !== -1 || nav.indexOf("-mo") !== -1) ? "zh-Hant" : "zh-Hans";
+        }
+        return "en";
+      }
+      function apply(lang) {
+        document.documentElement.setAttribute("data-active-lang", lang);
+        document.documentElement.setAttribute("lang", lang);
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-set-lang")); });
+      });
+      apply(detectLang());
+    })();
+  </script>
 </body>
 </html>

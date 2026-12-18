@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>一笔了然 (ChanStroke) · 帮助与技术支持 / Help &amp; Support</title>
+  <title>ChanStroke · 一笔了然 / 一筆了然 — Support</title>
   <style>
     :root {
       --bg: #F6F5F3;
@@ -28,14 +28,14 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
-    header { margin-bottom: 22px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -44,8 +44,14 @@
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
-      margin-bottom: 10px;
     }
+    .lang-switch { display: inline-flex; gap: 6px; background: var(--card); border: 1px solid var(--divider); padding: 3px; border-radius: 999px; }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    header { margin-bottom: 20px; }
     h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
     .sub { color: var(--muted); font-size: 14px; margin: 0; }
     .card {
@@ -82,61 +88,173 @@
       padding-top: 16px;
       border-top: 1px solid var(--divider);
     }
-    .notice {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 16px;
-    }
+    .notice { font-size: 12.5px; color: var(--muted); margin-top: 16px; }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"],
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header>
-      <span class="badge">ChanStroke Support · 官方技术支持</span>
-      <h1>一笔了然 (ChanStroke) 帮助与技术支持</h1>
-      <p class="sub">纯本地 K 线几何形态与缠论结构画线研究工具 · On-Device Candlestick Geometry &amp; Chanlun Charting Tool</p>
-    </header>
-
-    <section class="card">
-      <h2>联系技术支持 / Contact Support</h2>
-      <p>如在使用过程中遇到图表疑问、行情缓存问题或 App Store 订阅咨询，请发送邮件至以下支持邮箱（建议附上应用版本号与设备型号，我们通常在 1–2 个工作日内回复）：</p>
-      <p>For technical assistance, feedback, or App Store subscription inquiries, email us directly:</p>
-      <div class="email-box">
-        <span id="support-email">blurryssky@icloud.com</span>
-        <a href="mailto:blurryssky@icloud.com?subject=ChanStroke%20Support">发送邮件 / Email Us →</a>
+    <div class="topbar">
+      <span class="badge">ChanStroke · Support</span>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button type="button" data-set-lang="zh-Hant">繁體中文</button>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <h2>产品定位与重要声明 / Product Scope &amp; Disclaimer</h2>
-      <ul>
-        <li><strong>纯本地几何画线工具（Non-Brokerage Charting Utility）：</strong>本应用仅在设备本地对公开历史与盘中 K 线进行确定性几何形态计算（分型、笔、线段、中枢、背驰及斐波那契谐波比例），<strong>不设账号体系，不支持任何证券开户、交易下单、指令路由或资金托管，亦不构成任何投资建议或买卖推荐。</strong></li>
-        <li><strong>No Trading Execution or Financial Advice:</strong> ChanStroke is a local technical charting utility. All structural labels (including academic Chanlun fractal/pivot classifications and Fibonacci retracements) are rule-based geometric annotations for personal chart study only and never constitute investment advice or brokerage services.</li>
-      </ul>
-    </section>
+    <div data-lang="en">
+      <header>
+        <h1>ChanStroke Help &amp; Support</h1>
+        <p class="sub">On-Device Candlestick Geometry, Chanlun Structure &amp; Harmonic Charting Utility</p>
+      </header>
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>For chart questions, market cache troubleshooting, or App Store subscription inquiries, email us directly (include your app version and iPhone model — we usually reply within 1–2 business days):</p>
+        <div class="email-box">
+          <span>blurryssky@icloud.com</span>
+          <a href="mailto:blurryssky@icloud.com?subject=ChanStroke%20Support">Email Us →</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Product Scope &amp; Disclaimer</h2>
+        <ul>
+          <li><strong>Non-Brokerage Charting Utility:</strong> ChanStroke computes deterministic structural geometry (fractals, strokes, segments, pivots, divergences, and harmonic Fibonacci ratios) strictly on-device. No account registration, brokerage execution, order routing, or fund custody is provided.</li>
+          <li><strong>Not Investment Advice:</strong> All structural overlays and reference levels are rule-based mathematical annotations for personal technical chart study only.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>How do I manage or cancel my Pro subscription?</strong><br />
+            All trials and subscriptions are managed by Apple via the App Store. Go to iPhone Settings → Apple Account → Subscriptions, or tap Manage in-app at least 24 hours before renewal.<br />
+            <a href="https://apps.apple.com/account/subscriptions">Manage Apple ID Subscriptions →</a>
+          </li>
+          <li><strong>How do I restore purchases on a new iPhone?</strong><br />
+            Sign in with the same Apple ID, open Settings → Pro Subscription, and tap Restore Purchases.
+          </li>
+          <li><strong>How do I clear cached market data?</strong><br />
+            Open Settings → Data &amp; Storage → Clear Local Cache. Your watchlist and subscription status remain intact.
+          </li>
+        </ul>
+      </section>
+      <nav class="nav-links">
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use (EULA)</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+      </nav>
+    </div>
 
-    <section class="card">
-      <h2>常见问题 / Frequently Asked Questions</h2>
-      <ul>
-        <li><strong>如何管理或取消专业版订阅？ / How do I manage or cancel my Pro subscription?</strong><br />
-          所有订阅与免费试用均由 Apple App Store 统一结算与管理。您可随时在 iPhone「设置 → Apple 账户 → 订阅」或应用内「设置 → 专业版订阅 → 管理 Apple 订阅」中取消自动续费（在试用期或当前计费周期结束前至少 24 小时取消即可）。<br />
-          <a href="https://apps.apple.com/account/subscriptions">打开 Apple 订阅管理 / Manage Apple ID Subscriptions →</a>
-        </li>
-        <li><strong>更换设备后如何恢复专业版？ / How do I restore purchases on a new iPhone?</strong><br />
-          使用同一 Apple ID 登录 App Store 后，进入应用内「设置 → 专业版订阅」点击底部「恢复购买（Restore Purchases）」即可同步权益。
-        </li>
-        <li><strong>如何清理本地缓存数据？ / How do I clear cached market data?</strong><br />
-          打开应用「设置 → 清除本地行情缓存（Clear Local Cache）」，即可一键清空本地 K 线缓存且不会影响您的自选列表与订阅状态。
-        </li>
-      </ul>
-    </section>
+    <div data-lang="zh-Hans">
+      <header>
+        <h1>一笔了然 (ChanStroke) 帮助与技术支持</h1>
+        <p class="sub">纯本地 K 线几何形态与缠论结构画线研究工具</p>
+      </header>
+      <section class="card">
+        <h2>联系技术支持</h2>
+        <p>如在使用过程中遇到图表疑问、行情缓存问题或 App Store 订阅咨询，请发送邮件至以下支持邮箱（建议附上应用版本号与设备型号，我们通常在 1–2 个工作日内回复）：</p>
+        <div class="email-box">
+          <span>blurryssky@icloud.com</span>
+          <a href="mailto:blurryssky@icloud.com?subject=ChanStroke%20Support">发送邮件 →</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>产品定位与重要声明</h2>
+        <ul>
+          <li><strong>纯本地几何画线工具：</strong>本应用仅在设备本地对公开历史与盘中 K 线进行确定性几何形态计算（分型、笔、线段、中枢、背驰及斐波那契谐波比例），<strong>不设账号体系，不支持任何证券开户、交易下单、指令路由或资金托管，亦不构成任何投资建议或买卖推荐。</strong></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>常见问题</h2>
+        <ul>
+          <li><strong>如何管理或取消专业版订阅？</strong><br />
+            所有订阅与免费试用均由 Apple App Store 统一结算与管理。您可随时在 iPhone「设置 → Apple 账户 → 订阅」中取消自动续费（在试用期或当前计费周期结束前至少 24 小时取消即可）。<br />
+            <a href="https://apps.apple.com/account/subscriptions">打开 Apple 订阅管理 →</a>
+          </li>
+          <li><strong>更换设备后如何恢复专业版？</strong><br />
+            使用同一 Apple ID 登录 App Store 后，进入应用内「设置 → 专业版订阅」点击底部「恢复购买」即可同步权益。
+          </li>
+          <li><strong>如何清理本地缓存数据？</strong><br />
+            打开应用「设置 → 数据与缓存 → 清除本地行情缓存」，即可一键清空本地 K 线缓存且不会影响您的自选列表与订阅状态。
+          </li>
+        </ul>
+      </section>
+      <nav class="nav-links">
+        <a href="../privacy/">隐私政策</a>
+        <a href="../terms/">使用条款 (EULA)</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准 EULA</a>
+      </nav>
+    </div>
 
-    <nav class="nav-links">
-      <a href="../privacy/">隐私政策 / Privacy Policy</a>
-      <a href="../terms/">使用条款 / Terms of Use (EULA)</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
-    </nav>
+    <div data-lang="zh-Hant">
+      <header>
+        <h1>一筆了然 (ChanStroke) 說明與技術支援</h1>
+        <p class="sub">純本機 K 線幾何形態與纏論結構畫線研究工具</p>
+      </header>
+      <section class="card">
+        <h2>聯繫技術支援</h2>
+        <p>若於使用過程中遇到圖表疑問、行情快取問題或 App Store 訂閱諮詢，請寄信至以下支援信箱（建議附上應用程式版本號與裝置型號，我們通常於 1–2 個工作天內回覆）：</p>
+        <div class="email-box">
+          <span>blurryssky@icloud.com</span>
+          <a href="mailto:blurryssky@icloud.com?subject=ChanStroke%20Support">寄送郵件 →</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>產品定位與重要聲明</h2>
+        <ul>
+          <li><strong>純本機幾何畫線工具：</strong>本應用程式僅於裝置本機對公開歷史與盤中 K 線進行確定性幾何形態運算（分型、筆、線段、中樞、背馳及費波那契諧波比例），<strong>不設帳號體系，不支援任何證券開戶、交易下單、指令路由或資金託管，亦不構成任何投資建議或買賣推薦。</strong></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>常見問題</h2>
+        <ul>
+          <li><strong>如何管理或取消專業版訂閱？</strong><br />
+            所有訂閱與免費試用均由 Apple App Store 統一結帳與管理。您可隨時於 iPhone「設定 → Apple 帳號 → 訂閱項目」中取消自動續訂（於試用期或目前計費週期結束前至少 24 小時取消即可）。<br />
+            <a href="https://apps.apple.com/account/subscriptions">開啟 Apple 訂閱管理 →</a>
+          </li>
+          <li><strong>更換裝置後如何回復專業版？</strong><br />
+            使用同一 Apple ID 登入 App Store 後，進入應用程式內「設定 → 專業版訂閱」點擊底部「回復購買」即可同步權益。
+          </li>
+          <li><strong>如何清除本機快取資料？</strong><br />
+            開啟應用程式「設定 → 資料與快取 → 清除本機行情快取」，即可一鍵清空本機 K 線快取，且不會影響您的自選清單與訂閱狀態。
+          </li>
+        </ul>
+      </section>
+      <nav class="nav-links">
+        <a href="../privacy/">隱私權政策</a>
+        <a href="../terms/">使用條款 (EULA)</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準 EULA</a>
+      </nav>
+    </div>
+
     <p class="notice">© 2026 Edwin Young. All rights reserved.</p>
   </main>
+  <script>
+    (function () {
+      function detectLang() {
+        var qs = new URLSearchParams(location.search).get("lang");
+        if (qs === "en" || qs === "zh-Hans" || qs === "zh-Hant") return qs;
+        var nav = (navigator.language || "en").toLowerCase();
+        if (nav.indexOf("zh") === 0) {
+          return (nav.indexOf("hant") !== -1 || nav.indexOf("-tw") !== -1 || nav.indexOf("-hk") !== -1 || nav.indexOf("-mo") !== -1) ? "zh-Hant" : "zh-Hans";
+        }
+        return "en";
+      }
+      function apply(lang) {
+        document.documentElement.setAttribute("data-active-lang", lang);
+        document.documentElement.setAttribute("lang", lang);
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-set-lang")); });
+      });
+      apply(detectLang());
+    })();
+  </script>
 </body>
 </html>

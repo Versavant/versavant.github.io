@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>一笔了然 (ChanStroke) · 使用条款 / Terms of Use (EULA)</title>
+  <title>ChanStroke · 一笔了然 / 一筆了然 — Terms of Use (EULA)</title>
   <style>
     :root { --bg: #F6F5F3; --card: #FFFFFF; --ink: #171719; --muted: #67686E; --divider: #E6E4DF; --accent: #E66238; }
     @media (prefers-color-scheme: dark) {
       :root { --bg: #111112; --card: #1A1A1D; --ink: #F2F2F3; --muted: #9D9EA5; --divider: #2A2A2F; --accent: #EE7149; }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .lang-switch { display: inline-flex; gap: 6px; background: var(--card); border: 1px solid var(--divider); padding: 3px; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
     .card { background: var(--card); border: 1px solid var(--divider); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
     h1 { font-size: 24px; margin: 0 0 6px; }
     h2 { font-size: 17px; margin: 0 0 10px; }
@@ -20,38 +24,120 @@
     .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     a { color: var(--accent); text-decoration: none; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--divider); }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"],
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"],
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>使用条款 (EULA) / Terms of Use</h1>
-    <p class="meta">生效日期 Effective Date: 2026-12-15 · 版本 Version 1.0 · 运营者 Operator: Edwin Young</p>
+    <div class="topbar">
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="zh-Hans">简体中文</button>
+        <button type="button" data-set-lang="zh-Hant">繁體中文</button>
+      </div>
+    </div>
 
-    <section class="card">
-      <h2>1. 软件工具性质与非投资建议声明 / Tool Scope &amp; Non-Investment Advice</h2>
-      <p>一笔了然（ChanStroke）是一款运行于设备本地的 K 线图表可视化与技术形态几何计算工具。应用内展示的所有分型、笔、线段、中枢、分类结构点及斐波那契谐波比例均由固定数学规则自动绘制，<strong>仅供个人技术图表学习研究，绝不构成证券投资咨询、选股推荐、收益承诺或交易指令，亦不提供任何证券开户或交易撮合服务。</strong></p>
-      <p>ChanStroke is an on-device technical charting and geometric structure research tool. All structural overlays and harmonic Fibonacci ratios are deterministic calculations for personal study only and do not constitute financial advice, securities recommendations, or brokerage execution services.</p>
-    </section>
+    <div data-lang="en">
+      <h1>Terms of Use (EULA)</h1>
+      <p class="meta">Effective Date: 2026-12-18 · Version 1.0 · Operator: Edwin Young</p>
+      <section class="card">
+        <h2>1. Tool Scope &amp; Non-Investment Advice</h2>
+        <p>ChanStroke is an on-device technical charting and geometric structure research tool. All structural overlays and harmonic Fibonacci ratios are deterministic calculations for personal study only and do not constitute financial advice, securities recommendations, or brokerage execution services.</p>
+      </section>
+      <section class="card">
+        <h2>2. Auto-Renewable Pro Subscriptions</h2>
+        <ul>
+          <li>Subscriptions cover local multi-timeframe structural charting and filtering features; public market data is not resold as an independent data feed.</li>
+          <li>Subscriptions are billed to your Apple ID and auto-renew within 24 hours prior to the end of the trial or current billing period unless canceled at least 24 hours beforehand in <a href="https://apps.apple.com/account/subscriptions">Apple ID Subscription Settings</a>.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. Apple Standard EULA</h2>
+        <p>Use of this app via the App Store is also governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement (EULA)</a>. Contact <a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a> with any questions.</p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">Help &amp; Support</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+      </nav>
+    </div>
 
-    <section class="card">
-      <h2>2. 专业版自动续期订阅 / Auto-Renewable Pro Subscriptions</h2>
-      <ul>
-        <li>专业版订阅费用仅针对本地多周期几何结构计算、图表绘制与本地筛选软件工具功能收取；公开市场基础数据不作为独立数据流转售。</li>
-        <li>确认购买后将通过您的 Apple ID 账户扣款；除非在试用期或当前订阅周期结束前至少 24 小时在 Apple ID 订阅设置中关闭自动续费，否则订阅将在到期前 24 小时内按所选方案价格自动续期。</li>
-        <li>Subscriptions are billed to your Apple ID and auto-renew within 24 hours prior to the end of the trial or current billing period unless canceled at least 24 hours beforehand in <a href="https://apps.apple.com/account/subscriptions">Apple ID Subscription Settings</a>.</li>
-      </ul>
-    </section>
+    <div data-lang="zh-Hans">
+      <h1>使用条款 (EULA)</h1>
+      <p class="meta">生效日期：2026-12-18 · 版本 1.0 · 运营者：Edwin Young</p>
+      <section class="card">
+        <h2>1. 软件工具性质与非投资建议声明</h2>
+        <p>一笔了然（ChanStroke）是一款运行于设备本地的 K 线图表可视化与技术形态几何计算工具。应用内展示的所有分型、笔、线段、中枢、分类结构点及斐波那契谐波比例均由固定数学规则自动绘制，<strong>仅供个人技术图表学习研究，绝不构成证券投资咨询、选股推荐、收益承诺或交易指令，亦不提供任何证券开户或交易撮合服务。</strong></p>
+      </section>
+      <section class="card">
+        <h2>2. 专业版自动续期订阅</h2>
+        <ul>
+          <li>专业版订阅费用仅针对本地多周期几何结构计算、图表绘制与本地筛选软件工具功能收取；公开市场基础数据不作为独立数据流转售。</li>
+          <li>确认购买后将通过您的 Apple ID 账户扣款；除非在试用期或当前订阅周期结束前至少 24 小时在 <a href="https://apps.apple.com/account/subscriptions">Apple ID 订阅设置</a> 中关闭自动续费，否则订阅将在到期前 24 小时内按所选方案价格自动续期。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. Apple 标准最终用户许可协议</h2>
+        <p>通过 Apple App Store 获取本应用亦同时受 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议 (Standard EULA)</a> 约束。如有任何疑问请联系 <a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a>。</p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">帮助与技术支持</a>
+        <a href="../privacy/">隐私政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准 EULA</a>
+      </nav>
+    </div>
 
-    <section class="card">
-      <h2>3. Apple 标准最终用户许可协议 / Apple Standard EULA</h2>
-      <p>通过 Apple App Store 获取本应用亦同时受 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议 (Standard EULA)</a> 约束。如有任何疑问请联系 <a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a>。</p>
-    </section>
-
-    <nav class="nav-links">
-      <a href="../support/">帮助与技术支持 / Support</a>
-      <a href="../privacy/">隐私政策 / Privacy Policy</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
-    </nav>
+    <div data-lang="zh-Hant">
+      <h1>使用條款 (EULA)</h1>
+      <p class="meta">生效日期：2026-12-18 · 版本 1.0 · 營運者：Edwin Young</p>
+      <section class="card">
+        <h2>1. 軟體工具性質與非投資建議聲明</h2>
+        <p>一筆了然（ChanStroke）是一款執行於裝置本機的 K 線圖表視覺化與技術形態幾何運算工具。應用程式內顯示的所有分型、筆、線段、中樞、分類結構點及費波那契諧波比例均由固定數學規則自動繪製，<strong>僅供個人技術圖表學習研究，絕不構成證券投資顧問、選股推薦、報酬承諾或交易指令，亦不提供任何證券開戶或交易撮合服務。</strong></p>
+      </section>
+      <section class="card">
+        <h2>2. 專業版自動續訂訂閱</h2>
+        <ul>
+          <li>專業版訂閱費用僅針對本機多週期幾何結構運算、圖表繪製與本機篩選軟體工具功能收取；公開市場基礎資料不作為獨立資料流轉售。</li>
+          <li>確認購買後將透過您的 Apple ID 帳戶扣款；除非於試用期或目前訂閱週期結束前至少 24 小時在 <a href="https://apps.apple.com/account/subscriptions">Apple ID 訂閱設定</a> 中關閉自動續訂，否則訂閱將於到期前 24 小時內按所選方案價格自動續訂。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. Apple 標準最終使用者授權協議</h2>
+        <p>透過 Apple App Store 取得本應用程式亦同時受 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準最終使用者授權協議 (Standard EULA)</a> 約束。若有任何疑問請聯繫 <a href="mailto:blurryssky@icloud.com">blurryssky@icloud.com</a>。</p>
+      </section>
+      <nav class="nav-links">
+        <a href="../support/">說明與技術支援</a>
+        <a href="../privacy/">隱私權政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準 EULA</a>
+      </nav>
+    </div>
   </main>
+  <script>
+    (function () {
+      function detectLang() {
+        var qs = new URLSearchParams(location.search).get("lang");
+        if (qs === "en" || qs === "zh-Hans" || qs === "zh-Hant") return qs;
+        var nav = (navigator.language || "en").toLowerCase();
+        if (nav.indexOf("zh") === 0) {
+          return (nav.indexOf("hant") !== -1 || nav.indexOf("-tw") !== -1 || nav.indexOf("-hk") !== -1 || nav.indexOf("-mo") !== -1) ? "zh-Hant" : "zh-Hans";
+        }
+        return "en";
+      }
+      function apply(lang) {
+        document.documentElement.setAttribute("data-active-lang", lang);
+        document.documentElement.setAttribute("lang", lang);
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+      }
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-set-lang")); });
+      });
+      apply(detectLang());
+    })();
+  </script>
 </body>
 </html>
