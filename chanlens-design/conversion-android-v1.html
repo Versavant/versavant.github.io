@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-polarity="cn" data-profile="phone">
+<head>
+<meta name="robots" content="noindex,nofollow" />
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ChanLens（缠论透镜）· Android 端付费转化与双渠道邮箱登录设计稿 v1.5</title>
+<style>
+  /* ══════════════════════════════════════════════════════════════════
+     GLOBAL CHANMETRICS & CHANTYPE DESIGN TOKENS (Single Source of Truth)
+     ══════════════════════════════════════════════════════════════════ */
+  :root {
+    --btn-h-primary: 54px;     /* 54dp 主 CTA / 订阅 / 免费券确认解锁 */
+    --btn-h-secondary: 50px;   /* 50dp 次级全宽按钮 */
+    --upsell-h: 64px;          /* 64dp Pro 推荐升级入口卡片 */
+    --btn-h-compact: 38px;     /* 38dp 图内悬浮条 / 卡片内按钮（热区 >=48dp） */
+    --btn-h-chip: 32px;        /* 32dp 市场 Tab / 周期筛选胶囊（热区 >=48dp） */
+    --row-h: 54px;             /* 54dp 标准单行设置 / 账号列表 */
+    --row-h-sub: 64px;         /* 64dp 双行副标题列表项 */
+    --input-h: 48px;           /* 48dp 搜索框与表单输入 */
+    --banner-h: 44px;          /* 44dp 自选顶栏状态横幅条 */
+    --nav-h: 48px;             /* 48dp ChanTopBar 高度 */
+
+    --r-card: 12px;
+    --r-btn: 14px;
+    --r-compact: 10px;
+    --r-pill: 999px;
+    --page-inset: 16px;
+    --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --sans: "Roboto", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111112;
+    --surface: #1c1c1e;
+    --surface-elevated: #28282b;
+    --surface-card: #222225;
+    --divider: #262629;
+    --divider-strong: #35353a;
+    --ink: #fafafa;
+    --ink-secondary: #b8bbc2;
+    --ink-muted: #8e919a;
+
+    --free-cta-bg: #fafafa;
+    --free-cta-fg: #111112;
+    --free-cta-tag-bg: rgba(17, 17, 18, 0.10);
+    --free-cta-tag-fg: #111112;
+    --pass-accent: #ffe066;
+    --pass-ink: #ffe066;
+    --pass-soft: rgba(255, 224, 102, 0.12);
+    --pass-border: rgba(255, 224, 102, 0.34);
+
+    --accent: #f07449;
+    --accent-ink: #ffa382;
+    --accent-on: #ffffff;
+    --accent-soft: #2a1d18;
+    --accent-soft-strong: #36241d;
+    --accent-border: #613728;
+    --accent-glow: rgba(240, 116, 73, 0.24);
+
+    --sem-red: #e65561;
+    --sem-red-soft: rgba(230, 85, 97, 0.14);
+    --sem-green: #2bb082;
+    --sem-green-soft: rgba(43, 176, 130, 0.14);
+
+    --signal-buy: #ffe066;
+    --signal-buy-on: #141208;
+    --signal-buy-soft: rgba(255, 224, 102, 0.16);
+    --butterfly: #c084fc;
+    --butterfly-text: #d8b4fe;
+    --butterfly-soft: rgba(192, 132, 252, 0.14);
+    --butterfly-reached: #45d6a0;
+    --pivot-fill: rgba(96, 165, 250, 0.10);
+    --pivot-stroke: rgba(96, 165, 250, 0.55);
+
+    --warning-text: #ffb84d;
+    --warning-soft: #2e2312;
+    --warning-border: rgba(255, 184, 77, 0.34);
+    --success-text: #3bd19f;
+    --success-soft: #122a21;
+    --success-border: rgba(59, 209, 159, 0.36);
+
+    --board-sz-ink: #99aac7;
+    --board-sz-bg: rgba(153, 170, 199, 0.13);
+    --board-sz-border: rgba(153, 170, 199, 0.30);
+
+    --chart-grid: rgba(255, 255, 255, 0.055);
+    --page-chrome-bg: #161618;
+    --bezel: #27272b;
+    --notch-bg: #111112;
+    --card-shadow: none;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f5f3;
+    --surface: #ffffff;
+    --surface-elevated: #f0efea;
+    --surface-card: #faf9f6;
+    --divider: #eceae5;
+    --divider-strong: #dddad3;
+    --ink: #24262b;
+    --ink-secondary: #60646c;
+    --ink-muted: #7a7d85;
+
+    --free-cta-bg: #24262b;
+    --free-cta-fg: #ffffff;
+    --free-cta-tag-bg: rgba(255, 255, 255, 0.16);
+    --free-cta-tag-fg: #ffe066;
+    --pass-accent: #d48a00;
+    --pass-ink: #945c00;
+    --pass-soft: #fdf4dc;
+    --pass-border: rgba(180, 114, 0, 0.30);
+
+    --accent: #e66238;
+    --accent-ink: #c84b22;
+    --accent-on: #ffffff;
+    --accent-soft: #fdf1ec;
+    --accent-soft-strong: #fbe4da;
+    --accent-border: #f5cbb9;
+    --accent-glow: rgba(230, 98, 56, 0.16);
+
+    --sem-red: #d63f4c;
+    --sem-red-soft: #fdecef;
+    --sem-green: #18946b;
+    --sem-green-soft: #e6f7f0;
+
+    --signal-buy: #f0ae19;
+    --signal-buy-on: #ffffff;
+    --signal-buy-soft: rgba(240, 174, 25, 0.18);
+    --butterfly: #7c3aed;
+    --butterfly-text: #6d28d9;
+    --butterfly-soft: rgba(124, 58, 237, 0.10);
+    --butterfly-reached: #168058;
+    --pivot-fill: rgba(59, 130, 246, 0.07);
+    --pivot-stroke: rgba(37, 99, 235, 0.48);
+
+    --warning-text: #9a5b00;
+    --warning-soft: #fdf3e0;
+    --warning-border: rgba(154, 91, 0, 0.28);
+    --success-text: #0b7a57;
+    --success-soft: #e6f7f0;
+    --success-border: rgba(11, 122, 87, 0.28);
+
+    --board-sz-ink: #4c5c78;
+    --board-sz-bg: #eef1f6;
+    --board-sz-border: rgba(76, 92, 120, 0.24);
+
+    --chart-grid: rgba(36, 38, 43, 0.06);
+    --page-chrome-bg: #efeee9;
+    --bezel: #1d1d20;
+    --notch-bg: #f6f5f3;
+    --card-shadow: 0 2px 8px rgba(36, 34, 30, 0.065);
+  }
+
+  :root[data-polarity="cn"] { --up: var(--sem-red); --up-soft: var(--sem-red-soft); --down: var(--sem-green); --down-soft: var(--sem-green-soft); }
+  :root[data-polarity="intl"] { --up: var(--sem-green); --up-soft: var(--sem-green-soft); --down: var(--sem-red); --down-soft: var(--sem-red-soft); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+
+  .studio-header {
+    position: sticky; top: 0; z-index: 90;
+    background: var(--page-chrome-bg); border-bottom: 1px solid var(--divider-strong);
+    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  }
+  .studio-brand { display: flex; align-items: center; gap: 12px; }
+  .studio-logo {
+    width: 30px; height: 30px; border-radius: var(--r-control); background: linear-gradient(155deg, #23262f, #111216);
+    border: 1px solid var(--divider-strong); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .studio-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .studio-title { font-size: 14px; font-weight: 700; margin: 0; }
+  .proposal-pill {
+    font-size: 11px; font-weight: 600; color: var(--accent-ink);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    padding: 2px 9px; border-radius: var(--r-pill); white-space: nowrap;
+  }
+  .platform-nav { display: flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--divider); border-radius: var(--r-input); padding: 3px; }
+  .platform-nav a { text-decoration: none; font-size: 12px; font-weight: 600; color: var(--ink-secondary); padding: 5px 12px; border-radius: var(--r-control); white-space: nowrap; }
+  .platform-nav a.active { background: var(--accent); color: var(--accent-on); }
+
+  .studio-controls {
+    max-width: 1380px; margin: 16px auto 0; padding: 0 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  }
+  .control-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seg-group { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--surface); border: 1px solid var(--divider); padding: 3px; border-radius: var(--r-control); }
+  .seg-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: var(--r-badge); cursor: pointer; white-space: nowrap; }
+  .seg-btn.active { background: var(--surface-elevated); color: var(--ink); box-shadow: inset 0 0 0 1px var(--divider-strong); }
+  .seg-btn.flavor-btn.active { background: var(--accent); color: #fff; box-shadow: none; }
+
+  .flavor-banner { max-width: 1380px; margin: 12px auto 0; padding: 0 24px; }
+  .flavor-banner__inner { padding: 10px 14px; border-radius: var(--r-input); font-size: 12px; line-height: 17px; color: var(--ink-secondary); background: var(--surface); border: 1px solid var(--divider); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .flavor-tag { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--pass-ink); background: var(--pass-soft); border: 1px solid var(--pass-border); padding: 2px 8px; border-radius: var(--r-pill); }
+
+  .gallery { max-width: 1380px; margin: 18px auto 28px; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+  .device-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .device-caption { font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+  .device-caption em { font-style: normal; color: var(--accent-ink); margin-right: 4px; }
+
+  /* ── Android Frame (400 × 864) ── */
+  .android-phone {
+    width: 400px; height: 864px; max-width: 100%;
+    border-radius: 38px; border: 9px solid var(--bezel);
+    background: var(--bg); color: var(--ink);
+    position: relative; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    display: flex; flex-direction: column;
+  }
+  .m3-statusbar { height: 36px; padding: 10px 22px 0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; flex-shrink: 0; position: relative; z-index: 30; }
+  .punch-hole { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 13px; height: 13px; border-radius: 50%; background: #000; }
+  .m3-gesture-bar { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 108px; height: 4px; border-radius: var(--r-pill); background: var(--ink-muted); opacity: 0.45; z-index: 40; pointer-events: none; }
+
+  /* Unified ChanTopBar (Both DailyUnlockScreen & PaywallScreen are NavHost Pushed Pages!) */
+  .m3-topbar {
+    height: var(--nav-h); display: grid; grid-template-columns: 48px 1fr 48px; align-items: center;
+    padding: 0 6px; border-bottom: 1px solid var(--divider); flex-shrink: 0; background: var(--bg);
+  }
+  .m3-back-btn {
+    width: 44px; height: 44px; background: none; border: none; color: var(--ink);
+    font-size: 20px; display: grid; place-items: center; cursor: pointer;
+  }
+  .m3-nav-title { text-align: center; font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+
+  /* Unified Scroll Container — ALL direct children MUST have flex-shrink: 0; actions scroll naturally with content */
+  .m3-scroll {
+    flex: 1; min-height: 0; overflow-y: auto;
+    padding: 14px var(--page-inset) 34px;
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .m3-scroll > * { flex-shrink: 0; }
+
+  .pass-badge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 4px 11px; border-radius: var(--r-pill); background: var(--pass-soft); border: 1px solid var(--pass-border); color: var(--pass-ink); font-size: 12px; line-height: 15px; font-weight: 700; }
+  .pass-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pass-accent); box-shadow: 0 0 8px var(--pass-border); }
+  .pro-brand-pill { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; padding: 4px 10px; border-radius: var(--r-pill); background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-ink); font-size: 11px; line-height: 14px; font-weight: 700; }
+  .hero-title { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .hero-sub { margin: -7px 0 0; font-size: 13px; line-height: 19px; color: var(--ink-secondary); }
+
+  /* Unified Global Button Components (54dp Primary / 64dp Upsell / 38dp Compact) */
+  .btn-primary-free {
+    width: 100%; height: var(--btn-h-primary); min-height: var(--btn-h-primary); flex-shrink: 0;
+    border: none; border-radius: var(--r-btn);
+    background: var(--free-cta-bg); color: var(--free-cta-fg);
+    font-size: 16px; line-height: 22px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary-pro {
+    width: 100%; height: var(--btn-h-primary); min-height: var(--btn-h-primary); flex-shrink: 0;
+    border: none; border-radius: var(--r-btn);
+    background: linear-gradient(135deg, var(--accent), #d95328); color: #fff;
+    font-size: 16px; line-height: 22px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px var(--accent-glow);
+  }
+  .consume-pill { font-family: var(--mono); font-size: 11px; line-height: 14px; font-weight: 700; padding: 3px 8px; border-radius: var(--r-pill); background: var(--free-cta-tag-bg); color: var(--free-cta-tag-fg); }
+  .login-note { text-align: center; font-size: 11px; line-height: 15px; color: var(--ink-muted); margin: -3px 0 0; }
+
+  .upsell-card-btn {
+    width: 100%; min-height: var(--upsell-h); flex-shrink: 0; text-align: left; cursor: pointer;
+    border-radius: var(--r-btn); padding: 10px 12px;
+    background: linear-gradient(135deg, var(--accent-soft-strong), var(--surface-card) 72%);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .crown-tile { width: 34px; height: 34px; border-radius: var(--r-control); background: var(--accent); color: #fff; display: grid; place-items: center; flex-shrink: 0; font-size: 15px; }
+  .upsell-copy { flex: 1; min-width: 0; }
+  .upsell-copy strong { display: block; font-size: 14px; line-height: 18px; color: var(--ink); white-space: nowrap; }
+  .upsell-copy span { display: block; font-size: 12px; line-height: 16px; color: var(--ink-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .price-pill { font-family: var(--mono); font-size: 11px; line-height: 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 5px 9px; border-radius: var(--r-pill); white-space: nowrap; flex-shrink: 0; }
+
+  /* Perforated Stock Pass Ticket */
+  .pass-ticket { border-radius: var(--r-sheet); background: var(--surface); border: 1px solid var(--divider-strong); position: relative; box-shadow: var(--card-shadow); }
+  .pass-ticket__top { padding: 14px 15px 13px; display: flex; flex-direction: column; gap: 11px; }
+  .pass-kicker { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--pass-ink); }
+  .pass-stock { display: flex; align-items: flex-end; justify-content: space-between; }
+  .pass-stock__name { font-size: 22px; line-height: 26px; font-weight: 800; }
+  .pass-stock__code { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+  .board-tag { font-size: 10px; line-height: 14px; font-weight: 700; padding: 1px 5px; border-radius: 4px; color: var(--board-sz-ink); background: var(--board-sz-bg); border: 1px solid var(--board-sz-border); }
+  .pass-stock__price { text-align: right; font-family: var(--mono); }
+  .pass-stock__price strong { display: block; font-size: 20px; line-height: 24px; color: var(--up); }
+  .pass-stock__price span { display: inline-block; margin-top: 3px; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--up); background: var(--up-soft); padding: 2px 6px; border-radius: 4px; }
+  .pass-tags { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pass-tag { padding: 7px 8px; border-radius: var(--r-control); font-size: 11px; line-height: 15px; font-weight: 600; background: var(--surface-elevated); border: 1px solid var(--divider); color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pass-tag.gold { grid-column: 1 / -1; background: var(--pass-soft); border-color: var(--pass-border); color: var(--pass-ink); }
+  .ticket-perf { position: relative; height: 2px; margin: 0 11px; border-top: 1px dashed var(--divider-strong); }
+  .ticket-perf::before, .ticket-perf::after { content: ""; position: absolute; top: -8px; width: 15px; height: 15px; border-radius: 50%; background: var(--notch-bg); border: 1px solid var(--divider-strong); }
+  .ticket-perf::before { left: -19px; clip-path: inset(0 0 0 50%); }
+  .ticket-perf::after { right: -19px; clip-path: inset(0 50% 0 0); }
+  .pass-ticket__stub { padding: 13px 15px; display: flex; align-items: center; gap: 12px; }
+  .quota-ring { width: 46px; height: 46px; flex-shrink: 0; position: relative; display: grid; place-items: center; }
+  .quota-ring span { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--pass-ink); }
+  .lock-tl { flex: 1; }
+  .lock-tl strong { display: block; font-size: 12px; line-height: 18px; color: var(--ink); }
+  .tl-bar { height: 3px; border-radius: var(--r-pill); background: var(--divider-strong); margin: 5px 0 4px; overflow: hidden; }
+  .tl-bar i { display: block; width: 52%; height: 100%; background: var(--pass-accent); }
+  .tl-steps { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; line-height: 14px; color: var(--ink-muted); }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1.06fr; gap: 9px; }
+  .cmp-col { border-radius: var(--r-card); padding: 12px 11px; background: var(--surface); border: 1px solid var(--divider-strong); display: flex; flex-direction: column; gap: 8px; box-shadow: var(--card-shadow); }
+  .cmp-col.pro-col { background: linear-gradient(155deg, var(--accent-soft-strong), var(--surface) 75%); border: 1.5px solid var(--accent-border); position: relative; }
+  .cmp-rec { position: absolute; top: -9px; right: 9px; background: var(--accent); color: #fff; font-size: 10px; line-height: 14px; font-weight: 700; padding: 1px 7px; border-radius: var(--r-pill); }
+  .cmp-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; border-bottom: 1px solid var(--divider); }
+  .cmp-head strong { font-size: 13px; line-height: 18px; }
+  .cmp-head span { font-family: var(--mono); font-size: 10px; line-height: 14px; font-weight: 700; color: var(--pass-ink); }
+  .cmp-col.pro-col .cmp-head span { color: var(--accent-ink); }
+  .cmp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
+  .cmp-list li { display: flex; gap: 5px; align-items: flex-start; }
+
+  /* ── Screen 2: PaywallScreen ── */
+  .hero-art-card { border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--divider); padding: 10px 12px 8px; box-shadow: var(--card-shadow); }
+  .hero-art-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; line-height: 16px; margin-bottom: 5px; }
+  .hero-sample { font-family: var(--mono); font-size: 10px; line-height: 14px; color: var(--ink-muted); background: var(--surface-elevated); padding: 2px 6px; border-radius: 4px; }
+  .benefits-card { border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--divider); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--card-shadow); }
+  .b-row { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 17px; color: var(--ink-secondary); }
+  .b-row + .b-row { border-top: 1px solid var(--divider); padding-top: 8px; }
+  .b-num { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); width: 22px; height: 22px; border-radius: var(--r-badge); display: grid; place-items: center; flex-shrink: 0; }
+  .channel-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-elevated); border: 1px solid var(--divider); padding: 3px; border-radius: var(--r-input); }
+  .channel-btn { border: none; border-radius: var(--r-control); height: 36px; background: transparent; color: var(--ink-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .channel-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
+  .m3-plan-card {
+    position: relative; width: 100%; min-height: var(--row-h-sub); text-align: left; cursor: pointer;
+    border-radius: var(--r-card); padding: 13px 13px; background: var(--surface);
+    border: 1.5px solid var(--divider-strong); display: flex; align-items: center; gap: 10px; box-shadow: var(--card-shadow);
+  }
+  .m3-plan-card.active { background: var(--accent-soft); border-color: var(--accent); }
+  .m3-ribbon { position: absolute; top: -10px; right: 12px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-size: 10px; line-height: 14px; font-weight: 700; }
+  .m3-radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink-muted); display: grid; place-items: center; flex-shrink: 0; }
+  .m3-plan-card.active .m3-radio { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .stack-chip { padding: 8px 11px; border-radius: var(--r-control); background: var(--success-soft); border: 1px solid var(--success-border); color: var(--success-text); font-size: 12px; line-height: 16px; font-weight: 600; }
+  .m3-legal { font-size: 11px; line-height: 16px; color: var(--ink-secondary); text-align: center; margin: 0; }
+  .m3-footer-links { display: flex; justify-content: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
+
+  /* ── Screen 3: Watchlist & Chart Teaser States (44dp Banner + 38dp Buttons) ── */
+  .wl-header { padding: 8px var(--page-inset); display: flex; align-items: center; justify-content: space-between; }
+  .wl-header h2 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; }
+  .wl-search { margin: 0 var(--page-inset) 10px; height: var(--input-h); padding: 0 12px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--divider); font-size: 14px; color: var(--ink-muted); display: flex; align-items: center; }
+  .wl-tabs { display: flex; gap: 6px; padding: 0 var(--page-inset) 10px; }
+  .wl-tab { height: var(--btn-h-chip); padding: 0 12px; border-radius: var(--r-pill); background: var(--surface-elevated); color: var(--ink-secondary); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; }
+  .wl-tab.active { background: var(--ink); color: var(--bg); }
+  .strip-box { margin: 0 var(--page-inset) 10px; min-height: var(--banner-h); padding: 8px 12px; border-radius: var(--r-input); border: 1px solid var(--divider-strong); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 17px; }
+  .strip-box.used { background: var(--accent-soft); border-color: var(--accent-border); }
+  .sec-lbl { margin: 12px var(--page-inset) 6px; font-size: 11px; line-height: 15px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.03em; }
+  .wl-row { margin: 0 var(--page-inset); min-height: 76px; padding: 11px 0; border-bottom: 1px solid var(--divider); display: flex; align-items: center; justify-content: space-between; }
+  .sig-chip { display: inline-block; font-size: 10px; line-height: 14px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--signal-buy-soft); color: var(--signal-buy); border: 1px solid rgba(255,224,102,0.35); margin-top: 4px; }
+  :root[data-theme="light"] .sig-chip { color: #945c00; border-color: rgba(180,114,0,0.35); }
+  .chart-lens-bar { margin: 0 var(--page-inset); padding: 12px; border-radius: var(--r-card); background: var(--surface-card); border: 1px solid var(--divider-strong); display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 18px; }
+  .compact-cta-row { display: flex; gap: 8px; }
+  .compact-btn {
+    flex: 1; height: var(--btn-h-compact); min-height: var(--btn-h-compact);
+    border: none; border-radius: var(--r-compact);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer;
+    padding: 0 10px; white-space: nowrap;
+  }
+  .compact-btn.free { background: var(--free-cta-bg); color: var(--free-cta-fg); }
+  .compact-btn.pro { background: var(--accent); color: #fff; }
+  .compact-btn.ghost { background: var(--surface-elevated); color: var(--ink); border: 1px solid var(--divider-strong); }
+
+  /* ── Global Metrics Scale Spec Card ── */
+  .metrics-spec-wrap { max-width: 1320px; margin: 0 auto 60px; padding: 0 24px; }
+  .metrics-spec-card { border-radius: var(--r-sheet); background: var(--surface); border: 1px solid var(--divider-strong); padding: 20px 22px; box-shadow: var(--card-shadow); }
+  .metrics-spec-card h3 { margin: 0 0 6px; font-size: 16px; line-height: 22px; font-weight: 700; }
+  .metrics-spec-card p { margin: 0 0 16px; font-size: 12px; line-height: 18px; color: var(--ink-secondary); }
+  .scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .scale-item { border-radius: var(--r-card); padding: 12px; background: var(--surface-card); border: 1px solid var(--divider); display: flex; flex-direction: column; gap: 8px; }
+  .scale-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+  .scale-meta code { font-family: var(--mono); color: var(--accent-ink); }
+  .scale-sample { border-radius: var(--r-btn); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  /* ── Screen 4: AccountScreen (Global Google+Email / China Email+PIPL) ── */
+  .acct-card {
+    border-radius: var(--r-card); background: var(--surface);
+    border: 1px solid var(--divider); padding: 15px;
+    display: flex; flex-direction: column; gap: 11px; box-shadow: var(--card-shadow);
+  }
+  .acct-title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); }
+  .acct-sub { margin: -3px 0 0; font-size: 12px; line-height: 17px; color: var(--ink-secondary); }
+  .btn-oauth-google {
+    width: 100%; height: var(--btn-h-primary); min-height: var(--btn-h-primary);
+    border: 1px solid var(--divider-strong); border-radius: var(--r-btn);
+    background: var(--surface-elevated); color: var(--ink);
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .m3-divider { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-muted); }
+  .m3-divider::before, .m3-divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); }
+  .m3-input {
+    width: 100%; height: var(--input-h); padding: 0 12px; border-radius: var(--r-compact);
+    background: var(--surface-elevated); border: 1px solid var(--divider-strong);
+    color: var(--ink); font-size: 15px; font-family: inherit; outline: none;
+  }
+  .m3-otp-row { display: flex; gap: 8px; }
+  .m3-otp-btn {
+    flex-shrink: 0; min-width: 108px; height: var(--input-h); padding: 0 12px;
+    border-radius: var(--r-compact); border: 1px solid var(--accent-border);
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .pipl-check {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 12px; line-height: 16px; color: var(--ink-secondary);
+  }
+  .pipl-box {
+    width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  }
+  .acct-row { min-height: var(--row-h); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--divider); font-size: 14px; }
+  .acct-row:last-child { border-bottom: none; }
+  .china-sync-card {
+    padding: 14px; border-radius: var(--r-card);
+    background: var(--surface-card); border: 1px solid var(--divider-strong);
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .china-sync-card strong { font-size: 14px; color: var(--ink); }
+  .china-sync-card p { margin: 0; font-size: 12px; line-height: 17px; color: var(--ink-secondary); }
+  .hidden { display: none !important; }
+
+  /* ══════════════════════════════════════════════════════════════════
+     v1.6 DUAL-PROFILE DESIGN TOKENS (Single Source: design-tokens.json)
+     - Default (phone, <600): iOS Phone / Android Phone / Mobile Web
+     - data-profile="pad" (>=600): iPad / Duo Unfolded / Android Pad / Web Desktop
+     - Rule: 100% INTEGER font sizes & line heights (ZERO decimals!)
+     ══════════════════════════════════════════════════════════════════ */
+  :root,
+  :root[data-profile="phone"] {
+    --btn-h-primary: 54px;
+    --btn-h-secondary: 50px;
+    --upsell-h: 64px;
+    --btn-h-compact: 38px;
+    --btn-h-chip: 32px;
+    --row-h: 54px;
+    --row-h-sub: 64px;
+    --input-h: 48px;
+    --banner-h: 44px;
+    --icon-btn: 36px;
+    --nav-h: 44px;
+
+    --r-sheet: 16px;
+    --r-btn: 14px;
+    --r-card: 12px;
+    --r-input: 10px;
+    --r-compact: 10px;
+    --r-control: 8px;
+    --r-badge: 6px;
+    --r-pill: 999px;
+
+    --sp-2: 2px; --sp-4: 4px; --sp-6: 6px; --sp-8: 8px;
+    --sp-12: 12px; --sp-16: 16px; --sp-20: 20px; --sp-24: 24px; --sp-32: 32px;
+    --page-inset: 16px;
+    --card-pad: 16px;
+    --card-pad-sm: 12px;
+    --gap-section: 16px;
+    --gap-item: 12px;
+    --gap-tight: 8px;
+
+    --fs-hero: 26px;      --lh-hero: 32px;
+    --fs-page: 24px;      --lh-page: 30px;
+    --fs-section: 20px;   --lh-section: 26px;
+    --fs-btn: 16px;       --lh-btn: 22px;
+    --fs-card-title: 15px;--lh-card-title: 20px;
+    --fs-body: 14px;      --lh-body: 20px;
+    --fs-compact: 13px;   --lh-compact: 18px;
+    --fs-caption: 12px;   --lh-caption: 16px;
+    --fs-footnote: 11px;  --lh-footnote: 16px;
+    --fs-badge: 10px;     --lh-badge: 14px;
+
+    --fs-chart-badge: 10px;
+    --fs-chart-axis: 9px;
+    --fs-chart-micro: 8px;
+
+    --profile-label: "Phone 档 (<600)";
+  }
+
+  :root[data-profile="pad"] {
+    --btn-h-primary: 50px;
+    --btn-h-secondary: 44px;
+    --upsell-h: 64px;
+    --btn-h-compact: 36px;
+    --btn-h-chip: 30px;
+    --row-h: 48px;
+    --row-h-sub: 60px;
+    --input-h: 44px;
+    --banner-h: 42px;
+    --icon-btn: 32px;
+    --nav-h: 44px;
+
+    --page-inset: 20px;
+    --card-pad: 16px;
+    --card-pad-sm: 12px;
+    --gap-section: 16px;
+    --gap-item: 12px;
+    --gap-tight: 8px;
+
+    --fs-hero: 22px;      --lh-hero: 28px;
+    --fs-page: 20px;      --lh-page: 26px;
+    --fs-section: 18px;   --lh-section: 24px;
+    --fs-btn: 15px;       --lh-btn: 20px;
+    --fs-card-title: 14px;--lh-card-title: 20px;
+    --fs-body: 13px;      --lh-body: 18px;
+    --fs-compact: 12px;   --lh-compact: 16px;
+    --fs-caption: 12px;   --lh-caption: 16px;
+    --fs-footnote: 11px;  --lh-footnote: 16px;
+    --fs-badge: 10px;     --lh-badge: 14px;
+
+    --profile-label: "Pad / Duo / Web 档 (≥600)";
+  }
+
+
+  /* ── v1.6 Interactive Dual-Profile Token Spec Sheet ── */
+  .v16-spec-wrap { max-width: 1360px; margin: 28px auto 64px; padding: 0 24px; }
+  .v16-spec-card {
+    background: var(--surface); border: 1px solid var(--divider-strong);
+    border-radius: var(--r-sheet); padding: 24px; box-shadow: var(--card-shadow, none);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .v16-spec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .v16-spec-head h3 { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); color: var(--ink); }
+  .v16-spec-head p { margin: 4px 0 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--ink-secondary); }
+  .v16-active-badge {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    border-radius: var(--r-pill); background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent-ink); font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .v16-sec-title {
+    margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--ink-muted); text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .v16-sec-title::after { content: ""; flex: 1; height: 1px; background: var(--divider); }
+  .v16-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .v16-tile {
+    background: var(--surface-card, var(--bg)); border: 1px solid var(--divider);
+    border-radius: var(--r-card); padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .v16-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-secondary); }
+  .v16-meta code { font-family: var(--mono); font-size: 10px; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 6px; border-radius: var(--r-badge); white-space: nowrap; }
+  .v16-meta code.live { background: var(--surface-elevated); color: var(--ink); border: 1px solid var(--divider-strong); }
+  .v16-sample {
+    width: 100%; border-radius: var(--r-btn); display: flex; align-items: center; justify-content: center;
+    font-weight: 600; transition: height 180ms ease, font-size 180ms ease, border-radius 180ms ease;
+  }
+  .v16-typo-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 8px; }
+  .v16-typo-row {
+    background: var(--surface-card, var(--bg)); border: 1px solid var(--divider); border-radius: var(--r-control);
+    padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px;
+  }
+  .v16-typo-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); text-align: right; white-space: nowrap; }
+  .v16-typo-meta strong { color: var(--accent-ink); font-weight: 700; }
+  .v16-radius-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .v16-rbox {
+    height: 56px; background: var(--accent-soft); border: 2px solid var(--accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--ink); font-size: 12px; font-weight: 700;
+  }
+  .v16-rbox span { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--accent-ink); }
+  .v16-space-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+  .v16-space-bar { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11px; color: var(--ink-secondary); }
+  .v16-space-bar i { display: block; height: 14px; background: var(--accent); border-radius: 4px; }
+  .v16-pad-demo {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px;
+  }
+  .v16-pad-box {
+    background: var(--accent-soft); border: 1px dashed var(--accent-border);
+    border-radius: var(--r-card); transition: padding 180ms ease;
+  }
+  .v16-pad-inner {
+    background: var(--surface); border: 1px solid var(--divider); border-radius: var(--r-control);
+    padding: 8px 12px; font-size: 12px; color: var(--ink); font-family: var(--mono); text-align: center;
+  }
+
+  /* Responsive Pad/Foldable Frame Upgrade (iOS iPad & Android Pad/Duo) */
+  :root[data-profile="pad"] .iphone,
+  :root[data-profile="pad"] .android-phone {
+    width: 560px !important;
+    border-radius: 28px !important;
+  }
+  :root[data-profile="pad"] .ios-scroll-body,
+  :root[data-profile="pad"] .m3-scroll {
+    padding-left: var(--page-inset) !important;
+    padding-right: var(--page-inset) !important;
+  }
+  :root[data-profile="pad"] .dynamic-island { width: 12px !important; height: 12px !important; border-radius: 999px !important; }
+  :root[data-profile="pad"] .android-phone::after {
+    content: "FOLD / PAD ≥600"; position: absolute; top: 10px; right: 56px;
+    font-size: 9px; font-family: var(--mono); font-weight: 700; color: var(--accent-ink);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    padding: 2px 6px; border-radius: var(--r-badge); pointer-events: none; z-index: 5;
+  }
+  :root[data-profile="pad"] .iphone::after {
+    content: "iPad ≥600 · 对齐 Web"; position: absolute; top: 10px; right: 56px;
+    font-size: 9px; font-family: var(--mono); font-weight: 700; color: var(--accent-ink);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    padding: 2px 6px; border-radius: var(--r-badge); pointer-events: none; z-index: 5;
+  }
+  :root[data-profile="pad"] .ios-input,
+  :root[data-profile="pad"] .m3-input,
+  :root[data-profile="pad"] .ios-otp-btn,
+  :root[data-profile="pad"] .m3-otp-btn {
+    height: var(--input-h) !important;
+    min-height: var(--input-h) !important;
+    font-size: var(--fs-body) !important;
+  }
+  :root[data-profile="pad"] .btn-primary-pro,
+  :root[data-profile="pad"] .btn-primary-free,
+  :root[data-profile="pad"] .btn-oauth-apple,
+  :root[data-profile="pad"] .btn-oauth-google {
+    height: var(--btn-h-primary) !important;
+    min-height: var(--btn-h-primary) !important;
+    font-size: var(--fs-btn) !important;
+  }
+  :root[data-profile="pad"] .compact-btn {
+    height: var(--btn-h-compact) !important;
+    min-height: var(--btn-h-compact) !important;
+    font-size: var(--fs-compact) !important;
+  }
+  :root[data-profile="pad"] .wl-tab {
+    height: var(--btn-h-chip) !important;
+    min-height: var(--btn-h-chip) !important;
+    font-size: var(--fs-caption) !important;
+  }
+  :root[data-profile="pad"] .acct-row {
+    min-height: var(--row-h) !important;
+    font-size: var(--fs-body) !important;
+  }
+  :root[data-profile="pad"] .hero-title {
+    font-size: var(--fs-section) !important;
+    line-height: var(--lh-section) !important;
+  }
+  :root[data-profile="pad"] .wl-header h2 {
+    font-size: var(--fs-page) !important;
+    line-height: var(--lh-page) !important;
+  }
+  :root[data-profile="pad"] .pass-stock__price strong {
+    font-size: var(--fs-hero) !important;
+    line-height: var(--lh-hero) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<header class="studio-header">
+  <div class="studio-brand">
+    <div class="studio-logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M3 16L9 10L13 14L21 6" stroke="#E65561" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13" cy="14" r="3.1" fill="#FFE066"/>
+      </svg>
+    </div>
+    <div class="studio-title-wrap">
+      <h1 class="studio-title">ChanLens 缠论透镜 · Android 端付费转化体系设计稿</h1>
+      <span class="proposal-pill">设计提案 v1.6 · 方案 A 双渠道隔离 + 统一规范</span>
+    </div>
+  </div>
+  <nav class="platform-nav" aria-label="切换平台设计稿">
+    <a href="./conversion-web-v1.html">Web 端</a>
+    <a href="./conversion-ios-v1.html">iOS 端</a>
+    <a href="./conversion-android-v1.html" class="active">Android 端</a>
+  </nav>
+</header>
+
+<section class="studio-controls">
+  <div class="control-cluster">
+    <div class="seg-group">
+      <button type="button" class="seg-btn flavor-btn active" data-flavor="china">🇨🇳 China 国内渠道（零 GMS · 纯邮箱登录）</button>
+      <button type="button" class="seg-btn flavor-btn" data-flavor="global">🌏 Global 海外渠道（Google Play + 邮箱）</button>
+    </div>
+  </div>
+  <div class="control-cluster">
+    <div class="seg-group" aria-label="形态档位">
+      <button type="button" class="seg-btn active" data-profile-opt="phone">Phone (&lt;600 · 对齐 iPhone)</button>
+      <button type="button" class="seg-btn" data-profile-opt="pad">Pad / Duo (≥600 · 对齐 Web)</button>
+    </div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn active" data-auth-opt="signed">已登录</button>
+      <button type="button" class="seg-btn" data-auth-opt="guest">未登录</button>
+    </div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn active" data-theme-opt="dark">深色 Dark</button>
+      <button type="button" class="seg-btn" data-theme-opt="light">浅色 Light</button>
+    </div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn active" data-pol-opt="cn">红涨绿跌</button>
+      <button type="button" class="seg-btn" data-pol-opt="intl">绿涨红跌</button>
+    </div>
+  </div>
+</section>
+
+<div class="flavor-banner">
+  <div class="flavor-banner__inner">
+    <span class="flavor-tag" id="flavorTag">CHINA FLAVOR · ZERO GMS</span>
+    <span id="flavorDesc">统一 NavHost Push 层级：<code>ChartDetail → DailyUnlockScreen → PaywallScreen / AccountScreen</code>；国内包纯邮箱验证码 + 显式 PIPL 勾选，零 GMS、零站外爱发电/激活码入口。</span>
+  </div>
+</div>
+
+<main class="gallery">
+  <!-- ── Screen 1: NavHost Pushed DailyUnlockScreen ── -->
+  <div class="device-col">
+    <div class="device-caption"><em>①</em>DailyUnlockScreen（NavHost 二级推入页）</div>
+    <div class="android-phone">
+      <div class="m3-statusbar"><span>22:07</span><div class="punch-hole"></div><span style="font-size:11px;">5G 92%</span></div>
+      <div class="m3-topbar">
+        <button type="button" class="m3-back-btn" aria-label="返回">←</button>
+        <div class="m3-nav-title">每日免费通行券</div>
+        <div></div>
+      </div>
+
+      <div class="m3-scroll">
+        <span class="pass-badge"><span class="pass-dot"></span>今日剩余 1/1 · 单股体验券</span>
+        <h3 class="hero-title">解锁「雷赛智能」今日实盘权限</h3>
+        <p class="hero-sub">无需绑卡、零自动扣费。先完整体验单股结构，随时可逐级返回或升至 Pro。</p>
+
+        <div class="pass-ticket">
+          <div class="pass-ticket__top">
+            <div class="pass-kicker"><span>CHANLENS DAILY PASS</span><span>2026-12-26</span></div>
+            <div class="pass-stock">
+              <div>
+                <div class="pass-stock__name">雷赛智能</div>
+                <div class="pass-stock__code"><span>002979.SZ</span><span class="board-tag">深</span></div>
+              </div>
+              <div class="pass-stock__price"><strong>62.47</strong><span>+10.00%</span></div>
+            </div>
+            <div class="pass-tags">
+              <div class="pass-tag gold">✦ 检测到近 30 根含 2 个买卖点 · 1 个蝴蝶形态</div>
+              <div class="pass-tag">⏱ 1m–60m 区间套</div>
+              <div class="pass-tag">▤ 五档分时资金</div>
+              <div class="pass-tag">⚡ 3s 盘中刷新</div>
+              <div class="pass-tag">❖ 完整双级中枢</div>
+            </div>
+          </div>
+
+          <div class="ticket-perf"></div>
+
+          <div class="pass-ticket__stub">
+            <div class="quota-ring">
+              <svg width="46" height="46" viewBox="0 0 46 46" style="position:absolute;inset:0;transform:rotate(-90deg);">
+                <circle cx="23" cy="23" r="19" fill="none" stroke="var(--divider-strong)" stroke-width="3.8"/>
+                <circle cx="23" cy="23" r="19" fill="none" stroke="var(--pass-accent)" stroke-width="3.8" stroke-dasharray="119.4" stroke-dashoffset="0" stroke-linecap="round"/>
+              </svg>
+              <span>1/1</span>
+            </div>
+            <div class="lock-tl">
+              <strong>单股绑定 · 当日有效</strong>
+              <div class="tl-bar"><i></i></div>
+              <div class="tl-steps"><span>即刻生效</span><span>不可换股</span><span>24:00 重置</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="cmp-col">
+            <div class="cmp-head"><strong>今日免费券</strong><span>¥0</span></div>
+            <ul class="cmp-list">
+              <li><b style="color:var(--pass-ink);">✓</b><span>解锁「雷赛智能」近 30 根信号与全周期</span></li>
+              <li><b style="color:var(--warning-text);">!</b><span>今日仅限 1 支，不可换股</span></li>
+              <li><b style="color:var(--ink-muted);">—</b><span>无多股信号扫描雷达</span></li>
+            </ul>
+          </div>
+          <div class="cmp-col pro-col">
+            <span class="cmp-rec">推荐</span>
+            <div class="cmp-head"><strong>Pro 专业版</strong><span id="adCmpPrice">¥1.36/天</span></div>
+            <ul class="cmp-list">
+              <li><b style="color:var(--accent-ink);">✓</b><span>全市场 5,000+ 个股与板块无限切换</span></li>
+              <li><b style="color:var(--accent-ink);">✓</b><span>多股/板块共振同步对比</span></li>
+              <li><b style="color:var(--accent-ink);">✓</b><span>自选多周期信号雷达</span></li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:2px;">
+          <button type="button" class="btn-primary-free">
+            <span id="adUnlockBtnText">立即免费解锁「雷赛智能」</span>
+            <span class="consume-pill">消耗 1/1</span>
+          </button>
+          <p class="login-note hidden" id="adLoginHint">支持邮箱验证码登录，多端同步今日名额与云端 Pro 权益</p>
+          <button type="button" class="upsell-card-btn">
+            <div class="crown-tile">♛</div>
+            <div class="upsell-copy">
+              <strong>升级 Pro · 全市场无限查看</strong>
+              <span>全市场不限支数 · 多周期信号同步</span>
+            </div>
+            <span class="price-pill" id="adUpsellPill">低至 ¥1.36/天 ›</span>
+          </button>
+        </div>
+      </div>
+      <div class="m3-gesture-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── Screen 2: PaywallScreen (54dp Standard CTA, China / Global Isolated) ── -->
+  <div class="device-col">
+    <div class="device-caption"><em>②</em>PaywallScreen（54dp 标准主按钮 · 双渠道隔离）</div>
+    <div class="android-phone">
+      <div class="m3-statusbar"><span>22:07</span><div class="punch-hole"></div><span style="font-size:11px;">5G 92%</span></div>
+      <div class="m3-topbar">
+        <button type="button" class="m3-back-btn" aria-label="返回">←</button>
+        <div class="m3-nav-title">缠论透镜 Pro</div>
+        <div></div>
+      </div>
+      <div class="m3-scroll">
+        <span class="pro-brand-pill">♛ CHANLENS PRO · 旗舰版</span>
+        <div class="hero-art-card">
+          <div class="hero-art-head">
+            <div><strong>缠论 + 蝴蝶形态</strong> · <span style="color:var(--ink-secondary);">笔/段中枢 · MACD 背驰</span></div>
+            <span class="hero-sample">1D 示例</span>
+          </div>
+          <div id="adHeroSvg"></div>
+        </div>
+
+        <div class="benefits-card">
+          <div class="b-row"><span class="b-num">01</span><span>解锁全市场 A/港/美股、ETF 与 450+ 行业板块无限查看</span></div>
+          <div class="b-row"><span class="b-num">02</span><span>全周期 1m–60m / 日 / 周 / 月缠论与蝴蝶几何参考位</span></div>
+          <div class="b-row"><span class="b-num">03</span><span>五档分时盘口、日内资金流与 3s 极速盘中刷新</span></div>
+          <div class="b-row"><span class="b-num">04</span><span>三端账号权益互通与自选信号偏好云同步</span></div>
+        </div>
+
+        <div id="adChinaSyncNotice" class="china-sync-card">
+          <strong>☁️ 登录云账号自动同步 Pro 权益</strong>
+          <p>当前国内 APK 安装包内不提供站外支付或激活码入口；如您已在其他终端开通 Pro，登录同一邮箱账号即可自动解锁全市场 5,000+ 标的与实时多周期。</p>
+          <button type="button" class="btn-primary-pro">登录 / 切换邮箱账号</button>
+        </div>
+
+        <div id="adGlobalBillingBlock" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="adPlanContainer" style="display:flex;flex-direction:column;gap:10px;margin-top:2px;"></div>
+          <div class="stack-chip" id="adStackChip">✓ Google Play 7 天内随时取消不扣款</div>
+          <button type="button" class="btn-primary-pro"><span id="adPayCta">免费试用 7 天，之后 $69.99/年</span></button>
+          <p class="m3-legal" id="adLegalText">首 7 天免费试用，期满按 $69.99/年通过 Google Play 自动续费。试用期或当前周期结束前可随时在 Google Play 订阅设置中取消。</p>
+          <div class="m3-footer-links" id="adFooterLinks"><span>恢复购买</span><span>·</span><span>管理订阅</span><span>·</span><span>使用条款</span><span>·</span><span>隐私政策</span></div>
+        </div>
+        <p style="font-size:10px;line-height:15px;color:var(--ink-muted);text-align:center;margin:-4px 0 0;">仅供缠论几何结构学习研究，不构成投资建议</p>
+      </div>
+      <div class="m3-gesture-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── Screen 3: Watchlist & Chart Teaser States (44dp Banner + 38dp Buttons) ── -->
+  <div class="device-col">
+    <div class="device-caption"><em>③</em>自选页 &amp; 图内引导条（44dp 横幅 + 38dp 按钮）</div>
+    <div class="android-phone">
+      <div class="m3-statusbar"><span>22:07</span><div class="punch-hole"></div><span style="font-size:11px;">5G 92%</span></div>
+      <div class="wl-header">
+        <h2>自选</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span style="font-size:11px;color:var(--ink-secondary);padding:5px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--divider);">● 已收盘</span>
+          <span style="font-size:18px;color:var(--ink-secondary);">⚙</span>
+        </div>
+      </div>
+      <div class="wl-search">⌕ 搜索股票、代码或 450+ 行业板块</div>
+      <div class="wl-tabs"><span class="wl-tab active">全部 51</span><span class="wl-tab">A股 23</span><span class="wl-tab">板块 8</span><span class="wl-tab">指数 4</span></div>
+
+      <div class="sec-lbl">状态 A · 今日 1/1 免费券未消耗（minH 44dp）</div>
+      <div class="strip-box">
+        <span>✦ 今日可免费解锁 <strong>1 张</strong>单股通行券</span>
+        <span style="font-size:12px;color:var(--pass-ink);font-weight:700;white-space:nowrap;">点股激活</span>
+      </div>
+
+      <div class="sec-lbl">状态 B · 今日 0/1 已锁定「雷赛智能」（minH 44dp）</div>
+      <div class="strip-box used">
+        <span>✦ 今日免费查看：<strong>雷赛智能</strong></span>
+        <span style="color:var(--accent-ink);font-weight:700;font-size:12px;white-space:nowrap;">切回 ›</span>
+      </div>
+
+      <div class="wl-row">
+        <div>
+          <div style="font-size:15px;line-height:20px;font-weight:600;">雷赛智能 <span class="board-tag">深</span> <span style="font-size:10px;color:var(--pass-ink);background:var(--pass-soft);padding:2px 6px;border-radius:999px;">通行券生效中</span></div>
+          <div style="font-size:12px;color:var(--ink-muted);font-family:var(--mono);margin-top:2px;">002979 · SZ</div>
+          <span class="sig-chip">日线 段2买</span>
+        </div>
+        <div style="text-align:right;font-family:var(--mono);"><strong>62.47</strong><div style="font-size:12px;color:var(--up);background:var(--up-soft);padding:2px 6px;border-radius:4px;margin-top:3px;">+10.00%</div></div>
+      </div>
+
+      <div class="sec-lbl" style="margin-top:18px;">K 线图内悬浮透镜条（38dp 标准紧凑按钮）</div>
+      <div class="chart-lens-bar">
+        <div style="color:var(--ink-secondary);">🔒 近 30 根含 <strong style="color:var(--signal-buy);">2 个买卖点 · 1 个蝴蝶形态</strong></div>
+        <div class="compact-cta-row">
+          <button type="button" class="compact-btn free">用免费券解锁</button>
+          <button type="button" class="compact-btn pro">升级 Pro</button>
+        </div>
+      </div>
+      <div class="chart-lens-bar" style="margin-top:12px;">
+        <div style="color:var(--ink-secondary);">🔒 今日券已用于「雷赛智能」，Pro 解锁全市场</div>
+        <div class="compact-cta-row">
+          <button type="button" class="compact-btn ghost">回雷赛智能</button>
+          <button type="button" class="compact-btn pro">升级 Pro 全解锁</button>
+        </div>
+      </div>
+      <div class="m3-gesture-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── Screen 4: AccountScreen (Global Google+Email / China Pure Email + PIPL) ── -->
+  <div class="device-col">
+    <div class="device-caption"><em>④</em>AccountScreen（双渠道隔离邮箱登录）</div>
+    <div class="android-phone">
+      <div class="m3-statusbar"><span>22:07</span><div class="punch-hole"></div><span style="font-size:11px;">5G 92%</span></div>
+      <div class="m3-topbar">
+        <button type="button" class="m3-back-btn" aria-label="返回">←</button>
+        <div class="m3-nav-title">账号与云同步</div>
+        <div></div>
+      </div>
+
+      <div class="m3-scroll">
+        <div id="adAcctSigned" class="acct-card">
+          <div class="acct-row"><span><strong>云账号</strong> · Pro 有效</span><span id="adSignedBadge" style="color:var(--accent-ink);font-weight:700;">邮箱登录</span></div>
+          <div class="acct-row"><span>当前邮箱</span><span style="font-family:var(--mono);">trader@163.com</span></div>
+          <div class="acct-row"><span>有效期至</span><span style="font-family:var(--mono);">2027-12-28</span></div>
+          <div class="acct-row"><span>扫码登录网页端</span><span>打开相机 ›</span></div>
+        </div>
+
+        <div id="adAcctGuest" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="adGlobalGoogleCard" class="acct-card hidden">
+            <p class="acct-title">Google 一键登录</p>
+            <p class="acct-sub">原生 Credential Manager 登录，自动同步自选股与 Google Play 订阅权益。</p>
+            <button type="button" class="btn-oauth-google"><span style="font-weight:800;color:#4285F4;">G</span><span>通过 Google 登录</span></button>
+          </div>
+
+          <div id="adGlobalDivider" class="m3-divider hidden">或使用邮箱验证码</div>
+
+          <div class="acct-card">
+            <p class="acct-title" id="adEmailCardTitle">邮箱验证码登录</p>
+            <p class="acct-sub" id="adEmailCardSub">无需手机号与 GMS 服务，使用 QQ / 163 / Gmail 等常用邮箱即可登录同步。</p>
+            <input type="email" class="m3-input" placeholder="输入邮箱地址（如 name@qq.com）" value="trader@qq.com" />
+            <div class="m3-otp-row">
+              <input type="text" class="m3-input" placeholder="6 位验证码" style="font-family:var(--mono);" />
+              <button type="button" class="m3-otp-btn">获取验证码</button>
+            </div>
+            <div class="pipl-check" id="adPiplRow">
+              <span class="pipl-box">✓</span>
+              <span>我已阅读并同意《用户协议》与《隐私政策》（含个人邮箱用于账号验证与同步）</span>
+            </div>
+            <button type="button" class="btn-primary-pro">验证并登录</button>
+          </div>
+        </div>
+      </div>
+      <div class="m3-gesture-bar"></div>
+    </div>
+  </div>
+</main>
+
+<section class="v16-spec-wrap" id="v16Spec">
+  <div class="v16-spec-card">
+    <div class="v16-spec-head">
+      <div>
+        <h3>Android Phone / Pad / Duo · v1.6 双档设计规范视觉总览</h3>
+        <p>Phone 档 (<600) 与 iOS Phone 1:1 对齐，输入框统一封装 ChanTextField (48dp) 替换 Material 56dp 默认框；Pad / Duo 展开档 (≥600) 对齐 Web Desktop。</p>
+      </div>
+      <span class="v16-active-badge" id="v16ActiveBadge">当前：Phone 档 (<600)</span>
+    </div>
+
+    <div>
+      <div class="v16-sec-title">① 控件高度与统一输入框（实时联动上方档位切换）</div>
+      <div class="v16-grid">
+        <div class="v16-tile">
+          <div class="v16-meta"><span>Primary CTA</span><code>54 / 50</code><code class="live" data-live="primary">54</code></div>
+          <div class="v16-sample" style="height:var(--btn-h-primary);border-radius:var(--r-btn);background:var(--accent);color:var(--accent-on);font-size:var(--fs-btn);">立即订阅 · ¥498/年</div>
+        </div>
+        <div class="v16-tile">
+          <div class="v16-meta"><span>Secondary Btn</span><code>50 / 44</code><code class="live" data-live="secondary">50</code></div>
+          <div class="v16-sample" style="height:var(--btn-h-secondary);border-radius:var(--r-btn);background:var(--surface-elevated);border:1px solid var(--divider-strong);color:var(--ink);font-size:var(--fs-card-title);">管理订阅</div>
+        </div>
+        <div class="v16-tile">
+          <div class="v16-meta"><span>ChanTextField + 验证码</span><code>48 / 44</code><code class="live" data-live="input">48</code></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div style="flex:1;height:var(--input-h);border-radius:var(--r-input);border:1px solid var(--divider-strong);background:var(--surface-elevated);display:flex;align-items:center;padding:0 12px;font-size:var(--fs-body);color:var(--ink-muted);">6 位验证码</div>
+            <div style="height:var(--input-h);border-radius:var(--r-input);border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;padding:0 12px;font-size:var(--fs-compact);font-weight:600;white-space:nowrap;">发送</div>
+          </div>
+        </div>
+        <div class="v16-tile">
+          <div class="v16-meta"><span>Upsell Banner</span><code>64 / 64</code><code class="live" data-live="upsell">64</code></div>
+          <div class="v16-sample" style="height:var(--upsell-h);border-radius:var(--r-btn);background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent-ink);font-size:var(--fs-body);">升级 Pro · 首 7 天免费 ›</div>
+        </div>
+        <div class="v16-tile">
+          <div class="v16-meta"><span>List Row</span><code>54 / 48</code><code class="live" data-live="row">54</code></div>
+          <div class="v16-sample" style="height:var(--row-h);border-radius:var(--r-card);background:var(--surface-elevated);border:1px solid var(--divider);color:var(--ink);font-size:var(--fs-body);justify-content:space-between;padding:0 12px;"><span>账号与云同步</span><span style="color:var(--ink-muted);">›</span></div>
+        </div>
+        <div class="v16-tile">
+          <div class="v16-meta"><span>Compact / Filter Pill</span><code>38·32 / 36·30</code><code class="live" data-live="compact">38 / 32</code></div>
+          <div style="display:flex;align-items:center;gap:8px;height:44px;">
+            <div style="height:var(--btn-h-compact);border-radius:var(--r-compact);background:var(--free-cta-bg);color:var(--free-cta-fg);padding:0 12px;display:inline-flex;align-items:center;font-size:var(--fs-compact);font-weight:600;white-space:nowrap;">用免费券</div>
+            <div style="height:var(--btn-h-chip);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 12px;display:inline-flex;align-items:center;font-size:var(--fs-caption);font-weight:600;white-space:nowrap;">全部 51</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="v16-sec-title">② 零小数点整数字阶（业务 10 级 + K 线画布 3 级 · 严禁 .5/.2/.4/.8）</div>
+      <div class="v16-typo-list">
+        <div class="v16-typo-row"><span style="font-size:var(--fs-hero);line-height:var(--lh-hero);font-weight:700;font-family:var(--mono);">62.47</span><span class="v16-typo-meta">heroPrice<br><strong>26/32</strong> · 22/28</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-page);line-height:var(--lh-page);font-weight:700;">自选列表大标题</span><span class="v16-typo-meta">pageTitle<br><strong>24/30</strong> · 20/26</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-section);line-height:var(--lh-section);font-weight:700;">解锁今日实盘权限</span><span class="v16-typo-meta">sectionTitle<br><strong>20/26</strong> · 18/24</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-btn);line-height:var(--lh-btn);font-weight:600;">免费试用 7 天，之后 ¥498/年</span><span class="v16-typo-meta">buttonPrimary<br><strong>16/22</strong> · 15/20</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-card-title);line-height:var(--lh-card-title);font-weight:600;">年度专业版 · 雷赛智能</span><span class="v16-typo-meta">cardTitle<br><strong>15/20</strong> · 14/20</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-body);line-height:var(--lh-body);font-weight:400;">正文字号：全市场无限标的</span><span class="v16-typo-meta">body<br><strong>14/20</strong> · 13/18</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-compact);line-height:var(--lh-compact);font-weight:600;">紧凑按钮 / 次级标签</span><span class="v16-typo-meta">bodyCompact<br><strong>13/18</strong> · 12/16</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-caption);line-height:var(--lh-caption);font-weight:500;color:var(--ink-secondary);">副文案与辅助提示信息</span><span class="v16-typo-meta">caption<br><strong>12/16</strong> · 12/16</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-footnote);line-height:var(--lh-footnote);font-weight:400;color:var(--ink-muted);">自动续费声明与免责条款</span><span class="v16-typo-meta">footnote<br><strong>11/16</strong> · 11/16</span></div>
+        <div class="v16-typo-row"><span style="font-size:var(--fs-badge);line-height:var(--lh-badge);font-weight:700;padding:2px 6px;border-radius:var(--r-badge);background:var(--accent-soft);color:var(--accent-ink);">科 · 沪 · 通行券</span><span class="v16-typo-meta">badge<br><strong>10/14</strong> · 10/14</span></div>
+        <div class="v16-typo-row"><span style="display:flex;gap:8px;align-items:center;"><span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:var(--r-pill);background:var(--signal-buy);color:var(--signal-buy-on);">笔1买</span><span style="font-size:9px;font-family:var(--mono);color:var(--ink-secondary);">43.40</span><span style="font-size:8px;font-family:var(--mono);color:var(--butterfly-reached);">61.8%</span></span><span class="v16-typo-meta">Canvas 画布 3 级<br><strong>10 / 9 / 8</strong></span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="v16-sec-title">③ 6 级语义圆角实物对比（清零 5 / 7 / 9 / 11 / 13 / 18 / 20 杂数）</div>
+      <div class="v16-radius-grid">
+        <div class="v16-rbox" style="border-radius:var(--r-sheet);">sheet<span>16px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-btn);">button<span>14px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-card);">card<span>12px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-input);">input / compact<span>10px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-control);">control<span>8px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-badge);">badge<span>6px</span></div>
+        <div class="v16-rbox" style="border-radius:var(--r-pill);">pill<span>999px</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="v16-sec-title">④ 4px 间距阶梯与语义内边距（标准卡 16 · 紧凑卡 12 · pageInset Phone 16 / Pad 20）</div>
+      <div class="v16-space-row">
+        <div class="v16-space-bar"><i style="width:4px;"></i>4</div>
+        <div class="v16-space-bar"><i style="width:8px;"></i>8</div>
+        <div class="v16-space-bar"><i style="width:12px;"></i>12</div>
+        <div class="v16-space-bar"><i style="width:16px;"></i>16</div>
+        <div class="v16-space-bar"><i style="width:20px;"></i>20</div>
+        <div class="v16-space-bar"><i style="width:24px;"></i>24</div>
+        <div class="v16-space-bar"><i style="width:32px;"></i>32</div>
+      </div>
+      <div class="v16-pad-demo">
+        <div class="v16-pad-box" style="padding:var(--page-inset);"><div class="v16-pad-inner">pageInset: <span data-live="pageInset">16</span>px</div></div>
+        <div class="v16-pad-box" style="padding:var(--card-pad);"><div class="v16-pad-inner">cardPadding (标准卡): 16px</div></div>
+        <div class="v16-pad-box" style="padding:var(--card-pad-sm);"><div class="v16-pad-inner">cardPaddingCompact (紧凑卡): 12px</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const BARS = [
+  [45.4,46.2,44.65,44.85,0.14],[44.8,45.05,43.35,43.6,-0.22],[43.55,43.95,41.8,42.1,-0.58],[42.2,42.9,41.55,42.55,-0.74],
+  [42.45,42.55,40.25,40.5,-0.96],[40.4,40.75,38.75,39.1,-1.0],[39.0,39.5,37.8,38.85,-0.82],[38.95,40.25,38.7,39.95,-0.44],
+  [40.0,41.15,39.65,40.8,-0.08],[40.75,40.95,39.95,40.35,0.22],[40.45,41.95,40.3,41.7,0.48],[41.75,42.85,41.4,42.55,0.64],
+  [42.6,43.2,42.05,42.25,0.54],[42.2,42.45,40.95,41.2,0.24],[41.15,41.6,40.35,40.6,-0.06],[40.65,41.1,40.2,40.85,-0.2],
+  [40.75,40.85,39.4,39.65,-0.34],[39.6,40.15,38.95,39.75,-0.26],[39.8,40.85,39.55,40.65,-0.04],[40.7,41.45,40.35,41.25,0.18],
+  [41.2,41.65,40.85,41.45,0.28],[41.5,41.95,40.9,41.1,0.18],[41.05,41.25,39.7,39.95,-0.08],[39.9,40.1,38.55,38.8,-0.3],
+  [38.85,39.35,38.45,39.1,-0.36],[39.0,39.15,37.45,37.7,-0.44],[37.65,38.05,36.85,37.1,-0.42],[37.05,37.6,36.3,37.35,-0.28],
+  [37.45,38.65,37.25,38.45,-0.04],[38.5,39.45,38.2,39.2,0.2],[39.15,39.55,38.75,38.95,0.34],[39.05,40.35,38.95,40.15,0.52],
+  [40.2,40.95,39.9,40.7,0.64],[40.75,41.15,40.1,40.35,0.56],[40.3,40.45,39.4,39.6,0.32],[39.55,39.95,39.1,39.45,0.14],
+  [39.4,39.6,38.8,39.0,0.04],[38.95,39.55,38.65,39.4,0.12],[39.5,40.65,39.35,40.45,0.34],[40.5,41.45,40.2,41.25,0.56],
+  [41.2,41.55,40.8,41.05,0.66],[41.15,42.35,41.0,42.15,0.8],[42.2,43.1,41.95,42.85,0.9],[42.8,43.4,42.4,43.2,0.94],
+  [43.25,43.95,42.95,43.65,0.88],[43.6,43.8,43.05,43.4,0.76]
+];
+
+function renderHero(w, h) {
+  const axisW = 36, pL = 2, pR = w - axisW, pW = pR - pL;
+  const mT = 6, mB = h - 30, mH = mB - mT;
+  const macdT = mB + 6, macdB = h - 2, macdMid = (macdT + macdB) / 2, macdH = (macdB - macdT) * 0.44;
+  const minP = 34.4, maxP = 47.0, step = pW / BARS.length;
+  const x = (i) => pL + (i + 0.5) * step, y = (p) => mB - ((p - minP) / (maxP - minP)) * mH;
+  const s = [];
+  [46, 42.5, 39, 35.5].forEach((gp) => {
+    const gy = y(gp);
+    s.push(`<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${pR}" y2="${gy.toFixed(1)}" stroke="var(--chart-grid)"/>`);
+    if (Math.abs(gy - y(43.4)) > 10) s.push(`<text x="${pR + 4}" y="${(gy + 3).toFixed(1)}" fill="var(--ink-muted)" font-size="8" font-family="var(--mono)">${gp.toFixed(1)}</text>`);
+  });
+  s.push(`<line x1="${pL}" y1="${macdMid.toFixed(1)}" x2="${pR}" y2="${macdMid.toFixed(1)}" stroke="var(--chart-grid)"/>`);
+  s.push(`<text x="${pR + 4}" y="${(macdMid + 2.5).toFixed(1)}" fill="var(--ink-muted)" font-size="8" font-family="var(--mono)">MACD</text>`);
+  s.push(`<rect x="${x(6).toFixed(1)}" y="${y(41.95).toFixed(1)}" width="${(x(21) - x(6)).toFixed(1)}" height="${(y(38.95) - y(41.95)).toFixed(1)}" rx="2" fill="var(--pivot-fill)" stroke="var(--pivot-stroke)" stroke-width="0.9" stroke-dasharray="3 2"/>`);
+  const X=[x(6),y(37.8)], A=[x(12),y(43.2)], B=[x(17),y(38.95)], C=[x(21),y(41.95)], D=[x(27),y(36.3)];
+  s.push(`<polygon points="${X} ${A} ${B}" fill="var(--butterfly-soft)" stroke="var(--butterfly)" stroke-opacity="0.72" stroke-width="0.9" stroke-dasharray="3 2"/>`);
+  s.push(`<polygon points="${B} ${C} ${D}" fill="var(--butterfly-soft)" stroke="var(--butterfly)" stroke-opacity="0.72" stroke-width="0.9" stroke-dasharray="3 2"/>`);
+  [[38.94,"38.2%"],[40.56,"61.8%"]].forEach(([p,l])=>{
+    const ry=y(p);
+    s.push(`<line x1="${x(28).toFixed(1)}" y1="${ry.toFixed(1)}" x2="${pR-2}" y2="${ry.toFixed(1)}" stroke="var(--butterfly-reached)" stroke-opacity="0.7" stroke-width="0.8" stroke-dasharray="3 2"/>`);
+    s.push(`<text x="${pR-2}" y="${(ry-3).toFixed(1)}" text-anchor="end" fill="var(--butterfly-reached)" font-size="8" font-weight="700" font-family="var(--mono)">${l}</text>`);
+  });
+  const bw = Math.max(2, Math.min(4.2, step * 0.62));
+  BARS.forEach(([o,hi,lo,c,m],i)=>{
+    const cx=x(i), col=c>=o?"var(--up)":"var(--down)";
+    s.push(`<line x1="${cx.toFixed(1)}" y1="${y(hi).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${y(lo).toFixed(1)}" stroke="${col}" stroke-width="0.9"/>`);
+    const t=y(Math.max(o,c)), b=y(Math.min(o,c));
+    s.push(`<rect x="${(cx-bw/2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.4,b-t).toFixed(1)}" rx="0.5" fill="${col}"/>`);
+    const mh=Math.max(1,Math.abs(m)*macdH), mc=m>=0?"var(--up)":"var(--down)";
+    s.push(`<rect x="${(cx-bw*0.42).toFixed(1)}" y="${(m>=0?macdMid-mh:macdMid).toFixed(1)}" width="${(bw*0.84).toFixed(1)}" height="${mh.toFixed(1)}" fill="${mc}" fill-opacity="0.68"/>`);
+  });
+  const n=[[0,46.2],[6,37.8],[12,43.2],[17,38.95],[21,41.95],[27,36.3],[33,41.15],[37,38.65],[44,43.95]];
+  for(let i=0;i<n.length-1;i++){
+    const col=n[i+1][1]>n[i][1]?"var(--up)":"var(--down)", d=i===n.length-2?` stroke-dasharray="3 2"`:"";
+    s.push(`<line x1="${x(n[i][0]).toFixed(1)}" y1="${y(n[i][1]).toFixed(1)}" x2="${x(n[i+1][0]).toFixed(1)}" y2="${y(n[i+1][1]).toFixed(1)}" stroke="${col}" stroke-width="1.25"${d}/>`);
+  }
+  const ly=y(43.4);
+  s.push(`<rect x="${pR+2}" y="${(ly-6).toFixed(1)}" width="32" height="12" rx="3" fill="var(--up)"/>`);
+  s.push(`<text x="${pR+18}" y="${(ly+2.8).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="var(--mono)">43.40</text>`);
+  [[D[0],Math.min(mB-9,D[1]+13),"笔1买"],[x(37),y(38.65)+13,"笔2买"]].forEach(([px,py,lbl])=>{
+    s.push(`<rect x="${(px-14).toFixed(1)}" y="${(py-6.5).toFixed(1)}" width="28" height="13" rx="6" fill="var(--signal-buy)" stroke="var(--surface)" stroke-width="0.9"/>`);
+    s.push(`<text x="${px.toFixed(1)}" y="${(py+2.6).toFixed(1)}" text-anchor="middle" fill="var(--signal-buy-on)" font-size="8" font-weight="800">${lbl}</text>`);
+  });
+  return `<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${s.join("")}</svg>`;
+}
+document.getElementById("adHeroSvg").innerHTML = renderHero(342, 134);
+
+let flavor = "china", planIdx = 0;
+function renderAndroidFlavor() {
+  const isChina = flavor === "china";
+  document.getElementById("flavorTag").textContent = isChina ? "CHINA FLAVOR · ZERO GMS" : "GLOBAL FLAVOR · GOOGLE PLAY";
+  document.getElementById("flavorDesc").innerHTML = isChina
+    ? "统一 <strong>NavHost Push</strong> 层级：<code>ChartDetail → DailyUnlockScreen → PaywallScreen / AccountScreen</code>；国内包纯邮箱验证码 + 显式 PIPL 勾选，零 GMS、零站外爱发电/激活码入口。"
+    : "统一 <strong>NavHost Push</strong> 层级：<code>ChartDetail → DailyUnlockScreen → PaywallScreen / AccountScreen</code>；海外包仅含 Google Play 定期订阅与 Google + 邮箱登录，零站外激活码入口。";
+  document.getElementById("adLoginHint").textContent = isChina
+    ? "支持邮箱验证码登录，多端同步今日名额与云端 Pro 权益"
+    : "支持 Google 一键登录 / 邮箱验证码登录，多端同步今日名额";
+  document.getElementById("adUpsellPill").textContent = isChina ? "登录同步 ›" : "首 7 天免费 ›";
+  document.getElementById("adCmpPrice").textContent = isChina ? "云同步" : "首7天免费";
+  document.getElementById("adChinaSyncNotice").classList.toggle("hidden", !isChina);
+  document.getElementById("adGlobalBillingBlock").classList.toggle("hidden", isChina);
+  document.getElementById("adGlobalGoogleCard").classList.toggle("hidden", isChina);
+  document.getElementById("adGlobalDivider").classList.toggle("hidden", isChina);
+  document.getElementById("adPiplRow").classList.toggle("hidden", !isChina);
+  document.getElementById("adSignedBadge").textContent = isChina ? "邮箱登录" : "Google 登录";
+
+  if (!isChina) {
+    const plans = [
+      { title: "Pro Annual / 年度专业版", sub: "7 天免费试用，期满按 $69.99/yr 自动续费", price: "$69.99", equiv: "≈ $5.83/mo", ribbon: "首 7 天免费 · 省 42%", stack: "✓ Google Play 7 天内随时取消不扣款", cta: "免费试用 7 天，之后 $69.99/年" },
+      { title: "Pro Monthly / 月度专业版", sub: "按月自动续费，可在 Google Play 取消", price: "$9.99", equiv: "灵活订阅", ribbon: "", stack: "✓ 按月计费，随时在订阅中心取消", cta: "立即订阅 · $9.99/mo" }
+    ];
+    const container = document.getElementById("adPlanContainer");
+    container.innerHTML = plans.map((p, i) => {
+      const act = i === planIdx;
+      return `
+        <button type="button" class="m3-plan-card ${act ? "active" : ""}" data-idx="${i}">
+          ${p.ribbon ? `<span class="m3-ribbon">${p.ribbon}</span>` : ""}
+          <span class="m3-radio">${act ? `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg>` : ""}</span>
+          <div style="flex:1;min-width:0;">
+            <strong style="display:block;font-size:14px;line-height:20px;">${p.title}</strong>
+            <span style="display:block;font-size:11px;line-height:15px;color:var(--ink-muted);margin-top:2px;">${p.sub}</span>
+          </div>
+          <div style="text-align:right;font-family:var(--mono);flex-shrink:0;">
+            <strong style="display:block;font-size:16px;line-height:20px;">${p.price}</strong>
+            <span style="display:block;font-size:10px;line-height:14px;color:var(--accent-ink);margin-top:2px;">${p.equiv}</span>
+          </div>
+        </button>`;
+    }).join("");
+    const chosen = plans[planIdx] || plans[0];
+    document.getElementById("adStackChip").textContent = chosen.stack;
+    document.getElementById("adPayCta").textContent = chosen.cta;
+    document.getElementById("adLegalText").textContent = planIdx === 0
+      ? "首 7 天免费试用，期满按 $69.99/年通过 Google Play 自动续费。试用期或当前周期结束前可随时在 Google Play 订阅设置中取消。"
+      : "确认购买后即按 $9.99/月通过 Google Play 扣款并自动续费，可随时在 Google Play 订阅设置中取消。";
+    container.querySelectorAll(".m3-plan-card").forEach((card) => card.addEventListener("click", () => { planIdx = Number(card.dataset.idx); renderAndroidFlavor(); }));
+  }
+}
+
+document.querySelectorAll("[data-flavor]").forEach((b) => b.addEventListener("click", () => { flavor = b.dataset.flavor; planIdx = 0; document.querySelectorAll("[data-flavor]").forEach((x) => x.classList.toggle("active", x === b)); renderAndroidFlavor(); }));
+document.querySelectorAll("[data-auth-opt]").forEach((b) => b.addEventListener("click", () => {
+  const signed = b.dataset.authOpt === "signed";
+  document.querySelectorAll("[data-auth-opt]").forEach((x) => x.classList.toggle("active", x === b));
+  document.getElementById("adUnlockBtnText").textContent = signed ? "立即免费解锁「雷赛智能」" : "登录并免费解锁「雷赛智能」";
+  document.getElementById("adLoginHint").classList.toggle("hidden", signed);
+  document.getElementById("adAcctSigned").classList.toggle("hidden", !signed);
+  document.getElementById("adAcctGuest").classList.toggle("hidden", signed);
+}));
+document.querySelectorAll("[data-theme-opt]").forEach((b) => b.addEventListener("click", () => {
+  document.documentElement.dataset.theme = b.dataset.themeOpt;
+  document.querySelectorAll("[data-theme-opt]").forEach((x) => x.classList.toggle("active", x === b));
+}));
+document.querySelectorAll("[data-pol-opt]").forEach((b) => b.addEventListener("click", () => {
+  document.documentElement.dataset.polarity = b.dataset.polOpt;
+  document.querySelectorAll("[data-pol-opt]").forEach((x) => x.classList.toggle("active", x === b));
+}));
+renderAndroidFlavor();
+
+function syncV16Spec(profile) {
+  const isPad = profile === "pad";
+  document.documentElement.dataset.profile = profile;
+  const map = {
+    primary: isPad ? "50" : "54",
+    secondary: isPad ? "44" : "50",
+    input: isPad ? "44" : "48",
+    upsell: "64",
+    row: isPad ? "48" : "54",
+    compact: isPad ? "36 / 30" : "38 / 32",
+    pageInset: isPad ? "20" : "16",
+  };
+  document.querySelectorAll("[data-live]").forEach((el) => {
+    const k = el.dataset.live;
+    if (map[k]) el.textContent = map[k];
+  });
+  const badge = document.getElementById("v16ActiveBadge");
+  if (badge) badge.textContent = isPad ? "当前：Pad / Duo / Web 档 (≥600)" : "当前：Phone 档 (<600)";
+}
+
+document.querySelectorAll("[data-profile-opt]").forEach((b) => b.addEventListener("click", () => {
+  const prof = b.dataset.profileOpt;
+  document.querySelectorAll("[data-profile-opt]").forEach((x) => x.classList.toggle("active", x === b));
+  syncV16Spec(prof);
+  const w = prof === "pad" ? 488 : 342;
+  const h = prof === "pad" ? 168 : 134;
+  document.getElementById("adHeroSvg").innerHTML = renderHero(w, h);
+}));
+syncV16Spec("phone");
+
+</script>
+</body>
+</html>

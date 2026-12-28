@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>ChanLens（缠论透镜）· v1.6 双档设计稿预览</title>
+  <style>
+    :root { color-scheme: dark light; --bg: #111112; --card: #1c1c1e; --border: #35353a; --ink: #fafafa; --muted: #b8bbc2; --accent: #f07449; --accent-soft: #2a1d18; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f6f5f3; --card: #ffffff; --border: #dddad3; --ink: #24262b; --muted: #60646c; --accent: #e66238; --accent-soft: #fdf1ec; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); padding: 32px 16px; }
+    .wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    h1 { margin: 0; font-size: 22px; line-height: 28px; }
+    p { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+    .grid { display: flex; flex-direction: column; gap: 12px; }
+    a.card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; }
+    a.card:hover { border-color: var(--accent); }
+    a.card strong { display: block; font-size: 15px; line-height: 20px; }
+    a.card span { display: block; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 4px; }
+    .pill { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .foot { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div>
+      <h1>ChanLens 缠论透镜 · 设计提案 v1.6</h1>
+      <p>双档自适应（Phone &lt;600 vs Pad / Duo / Web ≥600）、零小数点整数字阶、6 级语义圆角与 4px 间距规范预览。</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="./conversion-ios-v1.html">
+        <div><strong>iOS / iPadOS 设计稿</strong><span>支持切换 iPhone (&lt;600) ↔ iPad (≥600 · 对齐 Web)</span></div>
+        <span class="pill">打开 →</span>
+      </a>
+      <a class="card" href="./conversion-android-v1.html">
+        <div><strong>Android Phone / Pad / Duo 设计稿</strong><span>支持切换 China / Global 与 Phone ↔ Pad / Duo</span></div>
+        <span class="pill">打开 →</span>
+      </a>
+      <a class="card" href="./conversion-web-v1.html">
+        <div><strong>Web Desktop / Mobile 设计稿</strong><span>支持切换 Desktop 1280 ↔ Mobile 390 与爱发电/PWA</span></div>
+        <span class="pill">打开 →</span>
+      </a>
+    </div>
+    <div class="foot">机器可读 Token 契约：<a href="./design-tokens.json">design-tokens.json</a></div>
+  </main>
+</body>
+</html>
